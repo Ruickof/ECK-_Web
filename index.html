@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECKİ Fotoğraf</title>
+<meta name="claude:search" content="Düğün, nişan, kına, özel gün ve etkinlik fotoğrafçısı için siyah-sarı web sitesi taslağı. Üst menü, mor ve altın renkli, italik EcKi yazılı animasyonlu çerçeveli logo, süslü altın randevu butonları, deklanşör gibi açılan ve üstünde ışık zerreleri süzülen, mumlu, çiçekli ve balonlu masa görselli yazısız ana ekran, altında altın italik slogan şeridi, Calibri yazılı altın renkli menü, hamburger menü, mumlu ve balonlu görselin üzerinde mor ve koyu sarı çerçeveli yan yana hizmet kartları, yorum yazmak için şık bir kod doğrulama penceresi, hizmetler, filtrelenebilir arşiv galerisi, randevu formu ve randevu koduyla yorum sistemi içerir. Randevuları, yorumları ve arşiv fotoğraflarını yönetmek için basit bir yönetim paneli vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@1,500;1,600;1,800;1,900&family=Cormorant+Garamond:wght@500;600&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: elegant, warm, premium; few hues, fine detail, air
+   IDEA a wedding photographer's studio: black gallery walls, gold-foil invitation details
+   PICTURE golden-hour reception table (bouquet + inverted glasses) drawn in SVG, left half veiled like the reference
+   COLOUR black #0a0a0a ground, yellow-gold #e2b43b, cream #f4efe4; one full gold band for booking
+   TYPE Barlow 800 display + Barlow text, Cormorant Garamond for the logo
+   LAYOUT nav links left, logo centre, button right; full-bleed hero, title low in the veiled half; phone: burger menu, title over scene */
+:root{color-scheme:dark;--bg:#0c0a08;--bg2:#120f0b;--card:#16140f;--ink:#f4efe4;--mute:#b9b09c;--gold:#e2b43b;--gold2:#f3cd5c;--line:#2e281b;--rose:#d98b9b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 28px;background:var(--gold);color:#111;border:1px solid var(--gold);font:700 13px/1 "Barlow",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold2)}
+.btn.lux{position:relative;overflow:hidden;isolation:isolate;color:#1c0b2b;border:0;background:linear-gradient(135deg,#f3d27a 0%,#d9a62e 42%,#b37d16 68%,#e9bf52 100%);box-shadow:inset 0 0 0 1px rgba(255,241,200,.65),0 0 0 2px #0c0a08,0 0 0 3.5px #7b3fe4,0 10px 26px -12px rgba(226,180,59,.75);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn.lux::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,250,230,.75) 50%,transparent 65%);transform:translateX(-130%);animation:sheen 5s ease-in-out 2.4s infinite}
+.btn.lux::after{content:"";position:absolute;inset:4px;border:1px solid rgba(60,20,90,.35);pointer-events:none}
+.btn.lux:hover{background:linear-gradient(135deg,#f7dc8e 0%,#e0b03a 42%,#bf8a1e 68%,#f0c95e 100%);transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,241,200,.8),0 0 0 2px #0c0a08,0 0 0 3.5px #a46bff,0 14px 30px -12px rgba(226,180,59,.9)}
+.btn.lux .ic{width:18px;height:18px;flex:none}
+.btn.lux.cta::before{animation:sheen 2.2s ease-in-out 1s infinite}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.dark{background:#111;color:var(--gold);border-color:#111}
+.btn.dark:hover{background:#000}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #1c180f}
+.bar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:96px;padding-inline:max(2.2vw,16px)}
+.nav{display:flex;flex-wrap:wrap;gap:clamp(14px,1.4vw,24px);align-items:center}
+.nav>a,.dd>button{font:700 15px/1 Calibri,Carlito,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--gold);background:none;border:0;padding:12px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav>a:hover,.dd>button:hover{color:#f6d77a}
+.nav>a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:9px}
+.dd{position:relative}
+.dd svg{width:12px;height:12px}
+.menu{position:absolute;top:100%;left:-18px;background:#000;border:1px solid var(--line);border-top:2px solid var(--gold);min-width:230px;padding:8px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.menu a{display:block;padding:12px 20px;text-decoration:none;font:400 16.5px/1.3 Calibri,Carlito,"Segoe UI",sans-serif;color:#e4ddcf}
+.menu a:hover{background:#15120a;color:var(--gold)}
+.logo{text-decoration:none;display:grid;justify-items:center;line-height:1;color:var(--gold)}
+.mark{height:72px;width:auto;display:block;overflow:visible}
+.lg-bg{fill:url(#lgBg)}
+.lg-track{fill:none;stroke:#3d1873;stroke-width:2}
+.lg-draw{fill:none;stroke:url(#lgPurple);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;animation:lgDraw 1.8s cubic-bezier(.6,0,.2,1) .2s forwards}
+.comet{opacity:0;transition:opacity .4s}
+.comet.on{opacity:1}
+.cm{fill:none;stroke-linecap:round}
+.lg-run{stroke-width:3.5;animation:lgRun 2.8s linear 2s infinite}
+.lg-glow{stroke-width:10;stroke:#f3cd5c;animation:lgGlow 2.8s linear 2s infinite}
+.lg-sh{font:italic 900 48px "Playfair Display",Georgia,serif;fill:#6a2bd1;letter-spacing:1px}
+.lg-tx{font:italic 900 48px "Playfair Display",Georgia,serif;fill:url(#lgGold);letter-spacing:1px}
+.lg-sub{font:italic 600 16px "Playfair Display",Georgia,serif;fill:#e3d2ff;letter-spacing:1.5px}
+.lg-rule{stroke:#b98aff;stroke-width:1.2;opacity:.85}
+.lg-words{animation:lgIn 1s ease .5s both}
+@keyframes lgDraw{to{stroke-dashoffset:0}}
+@keyframes lgRun{0%{stroke-dashoffset:100;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes lgGlow{0%{stroke-dashoffset:100;opacity:.28}100%{stroke-dashoffset:0;opacity:.28}}
+@keyframes lgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.cta{justify-self:end}
+.burger{display:none;width:50px;height:50px;padding:0;background:none;border:0;cursor:pointer;place-items:center}
+.burger svg{width:50px;height:50px;display:block;overflow:visible}
+.bg-frame{fill:url(#lgBg);stroke:#3d1873;stroke-width:2}
+.bl{stroke:#e0aa32;stroke-width:3.4;stroke-linecap:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s;transform-origin:25px 25px}
+.burger:hover .bl{stroke:#f3cd5c}
+.top.open .l1{transform:translateY(8px) rotate(45deg)}
+.top.open .l2{opacity:0}
+.top.open .l3{transform:translateY(-8px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:min(calc(100svh - 96px),900px);display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;background:#2a1d0c;padding:clamp(20px,3vh,36px) max(5vw,16px) clamp(40px,6vh,72px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.6) 0%,rgba(12,10,8,.2) 34%,rgba(12,10,8,.3) 58%,rgba(12,10,8,.72) 100%);pointer-events:none}
+.hwrap{position:relative;z-index:1;width:100%;animation:rise .8s cubic-bezier(.2,.8,.2,1) 1.1s both}
+.hero .head .lead{color:#f3ecde;font-size:clamp(16px,1.45vw,20px);max-width:none;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+@media(min-width:900px){.hero .head .lead{white-space:nowrap}}
+.hero .card{background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 18%,rgba(16,12,8,.84)),rgba(16,12,8,.88) 60%)}
+.hero .txt{position:relative;padding:120px max(5vw,16px) clamp(56px,10vh,120px) clamp(16px,13vw,240px);max-width:940px}
+.hero h1{font-size:clamp(50px,6.6vw,96px);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .sub{font:600 clamp(19px,1.8vw,25px)/1.45 "Barlow",sans-serif;color:#fff;margin-top:26px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lg-draw{animation:none;stroke-dashoffset:0}.lg-words,.hwrap{animation:none}.comet{display:none}.btn.lux::before,.btn.lux.cta::before{animation:none}}
+
+/* motion moment: shutter opens on the scene, then light dust drifts (AnimatedWebs house style: one moment, everything else quiet) */
+.hero>img{animation:iris 1.5s cubic-bezier(.7,0,.2,1) .25s both,settle 9s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes iris{0%{clip-path:polygon(64.0% 55.0%,64.0% 55.0%,64.0% 55.0%,64.0% 55.0%,64.0% 55.0%,64.0% 55.0%)}12%{clip-path:polygon(67.0% 55.8%,65.0% 59.5%,62.1% 58.7%,61.0% 54.2%,63.0% 50.5%,65.9% 51.3%)}100%{clip-path:polygon(64.0% 263.0%,-48.6% 159.0%,-48.6% -49.0%,64.0% -153.0%,176.6% -49.0%,176.6% 159.0%)}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 64% 55%,#fff8e6,rgba(255,248,230,0) 60%);opacity:0;pointer-events:none;animation:flash .7s ease-out .55s both}
+@keyframes flash{0%{opacity:0}20%{opacity:.75}100%{opacity:0}}
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .txt h1{animation-delay:1.1s}.hero .sub{animation-delay:1.25s}.hero .acts{animation-delay:1.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+.rv-in{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@media(prefers-reduced-motion:reduce){.hero>img,.flash,.hero .txt>*,.rv-in{animation:none}.flash{display:none}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tagline{background:linear-gradient(#0c0a08,#120f0b);border-bottom:1px solid #2e281b;text-align:center;padding:clamp(34px,4.5vw,60px) max(5vw,16px)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px}
+.orn span{width:min(90px,18vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn span:last-child{transform:scaleX(-1)}
+.orn i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.t1{font:italic 700 clamp(27px,3.4vw,44px)/1.15 "Playfair Display",Georgia,serif;color:var(--gold);text-wrap:balance}
+.t2{font:400 clamp(16.5px,1.6vw,20px)/1.5 Calibri,Carlito,"Segoe UI",sans-serif;color:#e4ddcf;letter-spacing:.04em;margin-top:12px;text-wrap:balance}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about p+p{margin-top:14px}
+.about .body{color:var(--mute);font-size:17px;max-width:60ch;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.steps b{display:block;color:var(--gold);font-size:18px;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.cam{aspect-ratio:1/1;width:100%;background:radial-gradient(circle at 60% 40%,#2a210f,#0a0a0a 70%);border:1px solid var(--line)}
+.cam svg{width:100%;height:100%;display:block}
+
+/* services */
+.svc{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:38px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.card{--fc:#7b3fe4;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 9%,#16140f),#16140f 55%);border:2px solid var(--fc);padding:26px 18px 22px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .25s,transform .25s}
+.card:nth-child(even){--fc:#c8961e}
+.card:hover{box-shadow:0 0 0 1px var(--fc),0 14px 34px -16px var(--fc);transform:translateY(-3px)}
+h2.fancy{font:italic 900 clamp(32px,3.9vw,50px)/1.05 "Playfair Display",Georgia,serif;color:#dba631;text-shadow:2px 2px 0 #5b25b5,0 6px 30px rgba(0,0,0,.6);letter-spacing:.5px}
+.cnav{display:none;gap:8px}
+.cnav button{width:48px;height:48px;background:#16140f;border:1.5px solid #c8961e;color:#f3cd5c;font-size:22px;cursor:pointer}
+.cnav button:hover{border-color:#7b3fe4;color:#c9a2ff}
+@media(max-width:1280px){.cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(300px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-color:#c8961e transparent}.card{scroll-snap-align:start}.cnav{display:flex}}
+.ico{align-self:center;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:2px 0 6px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--fc) 38%,#1b150e),#0d0a07 72%);box-shadow:inset 0 0 0 1.5px #d9a62e,0 0 0 5px rgba(12,10,8,.75),0 0 0 6.5px var(--fc),0 12px 26px -12px var(--fc);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ico{transform:scale(1.06)}
+.ico svg{width:54px;height:54px;fill:none;stroke:#f0c95e;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:#f0c95e;stroke:none}
+.ico .h{fill:#c8282e;stroke:none}
+.card h3{text-align:center}
+.card p{font:italic 400 17px/1.45 Calibri,Carlito,"Segoe UI",sans-serif;color:#f3e9d6;letter-spacing:.01em;text-align:center;text-wrap:balance}
+.cdiv{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 4px}
+.cdiv::before,.cdiv::after{content:"";height:1px;width:34%;background:linear-gradient(90deg,transparent,var(--fc))}
+.cdiv::after{transform:scaleX(-1)}
+.cdiv i{width:6px;height:6px;border-radius:50%;background:#d9a62e;box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 35%,transparent)}
+.card ul{list-style:none;padding:0;margin:2px 0 10px;align-self:center;font:400 16px/1.35 Calibri,Carlito,"Segoe UI",sans-serif;color:#f1e9da;display:grid;gap:8px}
+.card li{padding-left:24px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.14em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z' fill='%23e2b43b'/%3E%3C/svg%3E") center/contain no-repeat}
+.card .go{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 8px;background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.88);color:#fff;font:700 14.5px/1.2 Calibri,Carlito,"Segoe UI",sans-serif;white-space:nowrap;text-align:center;cursor:pointer;transition:background .2s,color .2s}
+.card .go:hover{background:rgba(255,255,255,.09);color:#f3cd5c}
+.gofx{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
+
+/* archive */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--line);font:600 15px "Barlow",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{aspect-ratio:4/5;position:relative;overflow:hidden;margin:0;background:#000;color:#fff}
+.hit{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;width:100%}
+.tile svg,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover svg,.tile:hover img{transform:scale(1.05)}
+.tile figcaption{pointer-events:none;position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.tile small{display:block;color:var(--gold);font-weight:700;font-size:13px}
+.tile span{font-weight:600}
+.empty{grid-column:1/-1;border:1px dashed var(--line);padding:40px;text-align:center;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);display:none;place-items:center;padding:60px 16px}
+.lb.open{display:grid}
+.lb figure{margin:0;width:min(1000px,100%);display:grid;gap:12px}
+.lb .pic{position:relative;aspect-ratio:4/5;max-height:76vh;margin:0 auto;width:100%;max-width:calc(76vh*.8)}
+.lb .pic svg,.lb .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lb figcaption{text-align:center}
+.lb figcaption small{color:var(--gold);font-weight:700;margin-right:8px}
+.lbb{position:absolute;width:48px;height:48px;background:#111;border:1px solid var(--line);color:#fff;font-size:22px;cursor:pointer}
+.lbb:hover{border-color:var(--gold);color:var(--gold)}
+.lbx{top:16px;right:16px}.lbp{left:16px;top:50%}.lbn{right:16px;top:50%}
+
+/* booking */
+.rez{background:var(--gold);color:#111}
+.rez .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+.rez .lead{color:#3a2e0e}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid rgba(0,0,0,.18);font-weight:500}
+.flow li::before{content:counter(f);width:34px;height:34px;border:2px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.form{background:#0b0b0b;color:var(--ink);padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.form .full{grid-column:1/-1}
+label{display:grid;gap:7px;font-weight:600;font-size:15px}
+label i{color:var(--gold);font-style:normal}
+input,select,textarea{width:100%;font:16px "Barlow",sans-serif;color:var(--ink);background:#151410;border:1px solid #3a3322;padding:12px 14px;min-height:48px;border-radius:0}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.check input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.warn{font-size:14px;color:var(--gold2);min-height:0}
+.ok{grid-column:1/-1;border:1px solid var(--gold);padding:20px;display:grid;gap:8px}
+.ok .code{font:800 30px/1 "Barlow",sans-serif;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mini{min-height:44px;padding:0 16px;background:#1d1a12;color:var(--ink);border:1px solid var(--line);font:600 14px "Barlow",sans-serif;cursor:pointer}
+.mini:hover{border-color:var(--gold);color:var(--gold)}
+
+.tfield{display:grid;gap:7px;font-weight:600;font-size:15px}
+.tpick{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;background:#151410;border:1px solid #3a3322;color:var(--ink);font:16px "Barlow",sans-serif;text-align:left;cursor:pointer}
+.tpick svg{width:20px;height:20px;flex:none;color:#e2b43b}
+.tpick.empty{color:#8f8774}
+.tpick[aria-expanded=true],.tpick:focus-visible{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);outline:none}
+.slots{border:1px solid #4b2a85;background:linear-gradient(180deg,#160f20,#0f0c0a);padding:16px;display:grid;gap:14px;animation:cgIn .35s cubic-bezier(.2,.8,.2,1)}
+.slots[hidden]{display:none}
+.slots-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.slots-h b{font:italic 700 19px "Playfair Display",Georgia,serif;color:#dba631}
+.slots-h span{font:400 15px Calibri,Carlito,sans-serif;color:#cfc6b2}
+.slots-h span.bad{color:#f0a0b4}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.sl{min-height:44px;padding:6px 4px;background:#151410;border:1px solid #3a3322;color:var(--ink);font:600 15.5px Calibri,Carlito,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.sl:hover:not(:disabled){border-color:#c8961e}
+.sl.pick{background:rgba(226,180,59,.18);border-color:#c8961e;color:#f6d77a}
+.sl.edge{background:var(--gold);border-color:var(--gold);color:#111}
+.sl:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.slots-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slots-f .btn{margin-left:auto;min-height:44px;padding:0 22px}
+select:disabled{opacity:.55}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.score{display:flex;align-items:center;gap:20px;margin:26px 0;padding:22px 0;border-block:1px solid var(--line)}
+.score b{font-size:64px;line-height:1;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:2px;white-space:nowrap}
+.rform{display:grid;gap:14px}
+.rate{display:flex;gap:4px;border:0;padding:0;margin:0}
+.rate legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.rate input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.rate label{display:block;font-size:34px;line-height:44px;width:44px;text-align:center;color:#4a4230;cursor:pointer}
+.rate label.lit{color:var(--gold)}
+.rate input:focus-visible+label{outline:2px solid var(--gold)}
+.list{display:grid;gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);padding:22px 24px}
+.rev header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+.rev .who{font-weight:700}
+.rev .meta{color:var(--mute);font-size:14px}
+.rev p{color:#e3dccd}
+.msg{font-size:15px;padding:12px 14px;border-left:3px solid var(--gold);background:#16140f}
+.msg.bad{border-color:#d9534f}
+
+.rgate{--fc:#7b3fe4;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:22px;border:1.5px solid #7b3fe4;background:linear-gradient(135deg,rgba(123,63,228,.16),rgba(22,20,15,.9) 60%)}
+.rgate .ico{width:66px;height:66px;margin:0;flex:none}
+.rgate .ico svg{width:40px;height:40px}
+.rg-t{flex:1 1 200px;display:grid;gap:4px}
+.rg-t b{font:italic 700 20px/1.2 "Playfair Display",Georgia,serif;color:#dba631}
+.rg-t span{font:400 16px/1.4 Calibri,Carlito,sans-serif;color:#e4ddcf}
+.rgate[hidden],.rform[hidden]{display:none}
+.rwho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #4b2a85;background:rgba(123,63,228,.12);font:400 16px Calibri,Carlito,sans-serif;color:#e9dfcc}
+.rwho b{color:#f3cd5c;letter-spacing:.04em}
+.cg{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:radial-gradient(circle at 50% 40%,rgba(70,24,130,.55),rgba(5,3,8,.94) 70%);backdrop-filter:blur(6px)}
+.cg[hidden]{display:none}
+.cg::-webkit-scrollbar{display:none}
+.cg-card{--fc:#7b3fe4;position:relative;width:min(450px,100%);overflow:visible;background:linear-gradient(180deg,#1e1033,#120c09 72%);border:1.5px solid #7b3fe4;padding:42px 30px 28px;text-align:center;box-shadow:0 30px 90px -20px rgba(123,63,228,.6);animation:cgIn .45s cubic-bezier(.2,.8,.2,1);transition:border-color .3s,box-shadow .3s}
+.cg-card.err{--fc:#d0507a;border-color:#d0507a;box-shadow:0 30px 90px -20px rgba(208,80,122,.55)}
+.cg-card.shake{animation:cgShake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes cgIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cgShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.cg .ico{margin:0 auto 16px}
+.cg .ico.bad{box-shadow:inset 0 0 0 1.5px #e07a96,0 0 0 5px rgba(12,10,8,.75),0 0 0 6.5px #d0507a,0 12px 30px -8px #d0507a}
+.cg .ico.bad svg{stroke:#f3c3cf}
+.cg h3{font:italic 800 clamp(26px,5vw,32px)/1.1 "Playfair Display",Georgia,serif;color:#dba631;text-shadow:2px 2px 0 #5b25b5}
+.cg-card.err h3{color:#f0b6c4;text-shadow:2px 2px 0 #5b1530}
+.cg p{font:400 17px/1.5 Calibri,Carlito,"Segoe UI",sans-serif;color:#ece2cf;margin-top:10px}
+.cboxes{display:flex;justify-content:center;align-items:center;gap:8px;margin:24px 0 4px}
+.cpre{font:700 22px Calibri,Carlito,sans-serif;color:#c9a2ff;letter-spacing:.06em;margin-right:4px;white-space:nowrap}
+.cg .cbox{width:52px;height:62px;min-height:0;padding:0;text-align:center;font:700 27px Calibri,Carlito,sans-serif;color:#f6d77a;background:#130c1c;border:1.5px solid #4b2a85;text-transform:uppercase;caret-color:#f3cd5c}
+.cg .cbox:focus{border-color:#f3cd5c;box-shadow:0 0 0 3px rgba(243,205,92,.22)}
+.cg .btn{width:100%;margin-top:20px}
+.cg small{display:block;margin-top:16px;color:#b9b09c;font:400 14px/1.5 Calibri,Carlito,sans-serif}
+.cg small a{color:#c9a2ff}
+.cg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:none;border:0;color:#b9b09c;font-size:28px;cursor:pointer}
+.cg-x:hover{color:#f3cd5c}
+.tries{display:flex;gap:7px;justify-content:center;margin-top:16px}
+.tries i{width:9px;height:9px;border-radius:50%;background:#3a2a4a}
+.tries i.u{background:#e0607e;box-shadow:0 0 8px #e0607e}
+.cg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cg-row .btn{margin:0;flex:1 1 150px}
+.cg-row .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.cg-card,.cg-card.shake{animation:none}}
+@media(max-width:420px){.cg .cbox{width:44px;height:56px}.cpre{font-size:19px}.cg-card{padding:40px 18px 24px}}
+
+/* contact + footer */
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:34px}
+.ct a,.ct div{position:relative;display:grid;gap:4px;padding:22px;border:1.5px solid #4b2a85;text-decoration:none;background:radial-gradient(circle at 50% 0%,rgba(123,63,228,.18),var(--card) 70%);transition:border-color .2s,transform .25s}
+.ct a:hover{border-color:#a46bff;transform:translateY(-2px)}
+.ct .gofx{inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px)}
+.ct small{color:var(--gold);font-weight:700}
+.ct span{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid #1c180f;background:#000}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+.foot nav a:hover{color:var(--gold)}
+.copy{color:var(--mute);font-size:14px;width:100%;padding-top:18px;border-top:1px solid #1c180f}
+
+/* admin panel */
+.panel{position:fixed;inset:0;z-index:100;background:#0a0a0a;overflow:auto;display:none}
+.panel.open{display:block}
+.ptop{position:sticky;top:0;background:#000;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);z-index:2}
+.ptop .mark{height:50px}
+.gate{max-width:380px;margin:12vh auto;padding:0 16px;display:grid;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:26px}
+.stats div{background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.stats b{display:block;font-size:36px;line-height:1.1;color:var(--gold)}
+.stats span{color:var(--mute);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;color:var(--gold);font-weight:700;font-size:14px;padding:10px 10px;border-bottom:1px solid var(--gold)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.nw{white-space:nowrap}
+.tbl select{min-height:40px;padding:6px 10px;width:auto}
+.badge{display:inline-block;padding:3px 10px;font-size:13px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.thumbs figure{margin:0;position:relative;aspect-ratio:1;background:#000;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:6px;right:6px}
+.thumbs figcaption{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:rgba(0,0,0,.75);font-size:13px}
+
+@media all{
+.burger{display:inline-grid;justify-self:start}
+.bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+.nav{position:absolute;top:96px;left:0;width:min(400px,100%);border-right:1px solid var(--line);box-shadow:20px 0 40px -20px rgba(0,0,0,.8);background:#000;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:6px max(5vw,16px) 22px;border-bottom:1px solid var(--line);display:none;max-height:calc(100svh - 96px);overflow:auto}
+.top.open .nav{display:flex}
+.nav>a,.dd>button{padding:15px 0;width:100%;border-bottom:1px solid #17140d;font-size:16.5px;letter-spacing:.05em}
+.menu{position:static;opacity:1;visibility:visible;transform:none;border:0;padding:0 0 6px 14px;background:none;min-width:0}
+.menu a{padding:11px 0}
+}
+@media(max-width:860px){
+.about,.rez .wrap,.rv{grid-template-columns:minmax(0,1fr)}
+.cam{max-width:440px;justify-self:center}
+}
+@media(max-width:700px){
+.hero{min-height:0;padding-block:34px 40px}
+.hero>img{object-position:72% 60%}
+.hero .txt{padding-left:max(5vw,16px)}
+.bar{height:76px;grid-template-columns:auto minmax(0,1fr) auto}
+.nav{top:76px}
+html{scroll-padding-top:80px}
+.mark{height:56px}
+.cta{padding:0 14px;min-height:44px;font-size:12px;letter-spacing:.1em}
+.cta svg{display:none}
+.steps{grid-template-columns:minmax(0,1fr)}
+.form{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:600px){
+.tbl{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 0}
+.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}
+}
+@media(max-width:400px){.mark{height:48px}.cta{padding:0 10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c95e"/><stop offset=".5" stop-color="#cf9a24"/><stop offset="1" stop-color="#8a5c0e"/></linearGradient>
+<linearGradient id="lgPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a2ff"/><stop offset="1" stop-color="#6a2bd1"/></linearGradient>
+<path id="eckiWord" d="M242 346 246 366H460L456 346ZM349 366Q373 366 395.5 375.0Q418 384 436.5 400.0Q455 416 469.5 436.0Q484 456 492 478H514Q501 439 494.5 413.5Q488 388 480 356Q475 336 471.0 320.5Q467 305 463.5 286.0Q460 267 454 234H432Q432 251 427.5 270.5Q423 290 412.0 307.0Q401 324 382.0 335.0Q363 346 335 346ZM618 528Q619 587 605.0 621.5Q591 656 564.0 670.5Q537 685 497 685H494Q461 685 442.5 679.5Q424 674 414.0 656.5Q404 639 394 602L262 106Q253 70 254.0 52.0Q255 34 270.5 28.5Q286 23 319 23H332Q380 23 417.0 40.0Q454 57 486.5 95.5Q519 134 551 200H573Q568 187 562.5 168.0Q557 149 552 128Q547 109 539.0 73.5Q531 38 526 0Q475 2 412.5 2.5Q350 3 300 3Q273 3 232.0 3.0Q191 3 142.5 2.5Q94 2 45.0 1.5Q-4 1 -48 0L-44 20Q-10 22 9.0 28.0Q28 34 39.0 52.0Q50 70 59 106L191 602Q201 639 199.0 656.5Q197 674 181.5 680.5Q166 687 132 688L137 708Q180 707 229.0 706.5Q278 706 326.5 705.5Q375 705 416.0 705.0Q457 705 484 705Q530 705 587.0 705.5Q644 706 691 708Q678 673 669.5 648.5Q661 624 653 590Q649 572 645.5 556.0Q642 540 640 528ZM1010 513Q973 513 938.0 481.5Q903 450 876.0 397.5Q849 345 833.0 280.5Q817 216 817 150Q817 96 839.0 72.0Q861 48 897 48Q926 48 956.0 65.0Q986 82 1017 128L1037 120Q1016 87 984.5 56.0Q953 25 909.5 5.5Q866 -14 808 -14Q732 -14 681.0 24.0Q630 62 630 144Q630 196 646.5 250.5Q663 305 694.5 355.5Q726 406 771.0 446.0Q816 486 873.0 509.5Q930 533 997 533Q1059 533 1093.0 502.0Q1127 471 1127 429Q1127 397 1111.0 367.0Q1095 337 1068.5 317.5Q1042 298 1010 298Q984 298 963.0 316.0Q942 334 942 368Q942 417 973.0 453.0Q1004 489 1044 501Q1037 507 1029.0 510.0Q1021 513 1010 513ZM1374.0 106.0Q1365.0 70.0 1366.0 52.0Q1367.0 34.0 1383.0 28.0Q1399.0 22.0 1433.0 20.0L1429.0 0.0Q1398.0 2.0 1350.0 2.5Q1302.0 3.0 1252.0 3.0Q1195.0 3.0 1145.5 2.5Q1096.0 2.0 1065.0 0.0L1070.0 20.0Q1103.0 22.0 1121.5 28.0Q1140.0 34.0 1151.0 52.0Q1162.0 70.0 1171.0 106.0L1303.0 602.0Q1313.0 639.0 1311.0 656.5Q1309.0 674.0 1293.5 680.5Q1278.0 687.0 1244.0 688.0L1249.0 708.0Q1278.0 707.0 1328.5 706.0Q1379.0 705.0 1436.0 705.0Q1486.0 705.0 1532.5 706.0Q1579.0 707.0 1614.0 708.0L1609.0 688.0Q1575.0 687.0 1556.0 680.5Q1537.0 674.0 1526.5 656.5Q1516.0 639.0 1506.0 602.0L1374.0 106.0ZM1758.0 71.0Q1773.0 71.0 1783.5 84.0Q1794.0 97.0 1801.0 119.0L1818.0 170.0L1838.0 170.0L1812.0 93.0Q1793.0 37.0 1754.0 11.5Q1715.0 -14.0 1670.0 -14.0Q1595.0 -14.0 1560.5 23.5Q1526.0 61.0 1536.0 119.0L1564.0 277.0Q1569.0 302.0 1568.5 319.0Q1568.0 336.0 1561.0 347.0Q1554.0 358.0 1539.0 365.0L1541.0 375.0Q1613.0 374.0 1658.0 362.0Q1703.0 350.0 1725.5 327.5Q1748.0 305.0 1753.5 272.5Q1759.0 240.0 1752.0 198.0L1736.0 98.0Q1734.0 86.0 1741.0 78.5Q1748.0 71.0 1758.0 71.0ZM1553.0 360.0Q1500.0 346.0 1480.5 348.0Q1461.0 350.0 1465.0 369.0Q1469.0 386.0 1486.5 389.0Q1504.0 392.0 1553.0 378.0L1553.0 360.0ZM1701.5 559.0Q1692.0 524.0 1680.5 490.0Q1669.0 456.0 1651.5 428.0Q1634.0 400.0 1607.5 383.5Q1581.0 367.0 1540.0 368.0L1542.0 378.0Q1587.0 383.0 1613.0 408.0Q1639.0 433.0 1654.0 470.0Q1669.0 507.0 1679.0 548.5Q1689.0 590.0 1701.5 627.0C1739.0 738.0 1937 794 2187 758L2121 700C1911 708 1739.5 699.0 1701.5 559.0ZM2021 434Q2035 476 2012 476Q1997 476 1984.0 462.5Q1971 449 1957 413L1934 352H1915L1943 430Q1957 468 1978.5 490.5Q2000 513 2029.0 523.0Q2058 533 2092 533Q2130 533 2153.0 520.0Q2176 507 2186.0 486.5Q2196 466 2196.0 441.5Q2196 417 2188 393L2084 85Q2076 60 2081.0 51.5Q2086 43 2096 43Q2105 43 2119.0 53.5Q2133 64 2149 106L2170 162H2189L2164 89Q2149 47 2126.0 25.0Q2103 3 2075.5 -5.5Q2048 -14 2021 -14Q1977 -14 1949.5 4.5Q1922 23 1916.0 61.5Q1910 100 1929 158ZM2064.0 676.0Q2064.0 730.0 2099.0 756.0Q2134.0 782.0 2186.0 782.0Q2230.0 782.0 2252.5 765.0Q2275.0 748.0 2275.0 714.0Q2275.0 667.0 2239.5 638.5Q2204.0 610.0 2152.0 610.0Q2109.0 610.0 2086.5 627.0Q2064.0 644.0 2064.0 676.0Z"/>
+<radialGradient id="lgBg" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#26093f"/><stop offset="1" stop-color="#0c0414"/></radialGradient>
+</defs></svg>
+
+<header class="top" id="top">
+  <div class="bar">
+    <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 50 50" aria-hidden="true">
+      <rect class="bg-frame" x="2" y="2" width="46" height="46" rx="4"/>
+      <g class="comet"><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f3cd5c" stroke-width="12" opacity="0.1" style="stroke-dasharray:30 70" data-o="0"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2" opacity="0.1" style="stroke-dasharray:30 70" data-o="0"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2.4" opacity="0.12" style="stroke-dasharray:24 76" data-o="-6"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2.8" opacity="0.14" style="stroke-dasharray:18 82" data-o="-12"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="3.2" opacity="0.17" style="stroke-dasharray:13 87" data-o="-17"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="3.6" opacity="0.22" style="stroke-dasharray:9 91" data-o="-21"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#f8dc84" stroke-width="4" opacity="0.32" style="stroke-dasharray:5 95" data-o="-25"/><rect class="cm" x="2" y="2" width="46" height="46" rx="4" pathLength="100" stroke="#fff3c4" stroke-width="4.4" opacity="0.85" style="stroke-dasharray:2 98" data-o="-28"/></g>
+      <path class="bl l1" d="M15 17h20"/><path class="bl l2" d="M15 25h20"/><path class="bl l3" d="M15 33h20"/>
+    </svg></button>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <a href="#anasayfa" class="on">Anasayfa</a>
+      <div class="dd">
+        <button type="button" aria-haspopup="true">Hizmetlerimiz <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></button>
+        <div class="menu">
+          <a href="#hizmetler">Düğün Çekimi</a>
+          <a href="#hizmetler">Nişan Çekimi</a>
+          <a href="#hizmetler">Kına Gecesi</a>
+          <a href="#hizmetler">Özel Günler</a>
+          <a href="#hizmetler">Etkinlik ve Kurumsal</a>
+        </div>
+      </div>
+      <a href="#arsiv">Arşiv</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="logo" href="#anasayfa" aria-label="ECKİ Fotoğraf anasayfa"><svg class="mark" viewBox="0 0 230 88" role="img" aria-label="EcKi Fotoğraf">
+ <rect class="lg-bg" x="4" y="4" width="222" height="80" rx="4"/>
+ <rect class="lg-track" x="4" y="4" width="222" height="80" rx="4"/>
+ <rect class="lg-draw" x="4" y="4" width="222" height="80" rx="4" pathLength="100"/>
+ <g class="comet"><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f3cd5c" stroke-width="12" opacity="0.1" style="stroke-dasharray:30 70" data-o="0"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2" opacity="0.1" style="stroke-dasharray:30 70" data-o="0"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2.4" opacity="0.12" style="stroke-dasharray:24 76" data-o="-6"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="2.8" opacity="0.14" style="stroke-dasharray:18 82" data-o="-12"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="3.2" opacity="0.17" style="stroke-dasharray:13 87" data-o="-17"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f6d36a" stroke-width="3.6" opacity="0.22" style="stroke-dasharray:9 91" data-o="-21"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#f8dc84" stroke-width="4" opacity="0.32" style="stroke-dasharray:5 95" data-o="-25"/><rect class="cm" x="4" y="4" width="222" height="80" rx="4" pathLength="100" stroke="#fff3c4" stroke-width="4.4" opacity="0.85" style="stroke-dasharray:2 98" data-o="-28"/></g>
+ <g class="lg-words"><use class="lg-sh" href="#eckiWord" transform="translate(66.71 51) scale(0.046 -0.046)"/><use class="lg-tx" href="#eckiWord" transform="translate(64.71 49) scale(0.046 -0.046)"/><path class="lg-rule" d="M46 68h24M162 68h24"/><text class="lg-sub" x="116" y="74" text-anchor="middle">Fotoğraf</text></g>
+</svg></a>
+    <a class="btn lux cta" href="#randevu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 15.3l2-.3z" fill="currentColor" stroke="none"/></svg>Randevu Al</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="anasayfa">
+  <img src="hero.jpg" srcset="hero-sm.jpg 1200w, hero.jpg 2400w" sizes="100vw" alt="Parlak ahşap masada altın tabakta gül aranjmanı ve dört yanan mum; arkada mor, altın ve konfetili balonlar">
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="veil"></div>
+  <h1 class="sr">EcKi Fotoğraf</h1>
+  <div class="hwrap in" id="hizmetler">
+    <div class="head">
+      <div><h2 class="fancy">Hizmetlerimiz</h2><p class="lead">Zaman su gibi akar ama anlar kalıcı olur. En özel günlerinizi sonsuzluğa taşıyoruz.</p></div>
+      <div class="cnav" aria-label="Hizmetler arasında gezin"><button type="button" id="cPrev" aria-label="Önceki hizmet">‹</button><button type="button" id="cNext" aria-label="Sonraki hizmet">›</button></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="tagline" aria-label="Slogan">
+  <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+  <p class="t1">En Özel Anlarınızı Ölümsüzleştiriyoruz</p>
+  <p class="t2">Düğün, Nişan, Kına, Özel Gün ve Etkinlik Çekimleri</p>
+</section>
+
+<section class="band" id="arsiv">
+  <div class="in">
+    <div class="head">
+      <div><h2>Arşiv</h2><p class="lead">Önceki çalışmalarımızdan seçtiğimiz kareler.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Kategori filtresi"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Taslaktaki arşiv görselleri örnek çizimlerdir. Gerçek fotoğraflarınızı yönetim panelinden ekleyebilirsiniz.</p>
+  </div>
+</section>
+
+<section class="band rez" id="randevu">
+  <div class="in wrap">
+    <div>
+      <h2>Yerinizi ayırtın</h2>
+      <p class="lead">Formu doldurun, randevunuzu takip edebilmeniz için size bir randevu kodu verelim. En kısa sürede arayıp detayları birlikte planlayalım.</p>
+      <ol class="flow">
+        <li>Formu gönderin, randevu kodunuzu alın.</li>
+        <li>Sizi arayıp tarih, mekan ve paketi konuşalım.</li>
+        <li>Onayla birlikte tarihiniz size ayrılsın.</li>
+        <li>Etkinliğinizden sonra size özel yorum kodu verilir.</li>
+      </ol>
+    </div>
+    <form class="form" id="bform" novalidate>
+      <label>Ad soyad<input id="b-name" required autocomplete="name"></label>
+      <label>Telefon<input id="b-tel" type="tel" required autocomplete="tel" placeholder="05xx xxx xx xx" inputmode="tel"></label>
+      <label>E-posta<input id="b-mail" type="email" required autocomplete="email" placeholder="ornek@mail.com"></label>
+      <label>Çekim türü<select id="b-type" required></select></label>
+      <label>İl<select id="b-il" required><option value="">İl seçin</option></select></label>
+      <label>İlçe<select id="b-ilce" required disabled><option value="">Önce il seçin</option></select></label>
+      <label>Tarih<input id="b-date" type="date" required></label>
+      <div class="tfield"><span id="b-slot-l">Saat aralığı</span><button type="button" class="tpick" id="b-slot" aria-expanded="false" aria-controls="slots" aria-labelledby="b-slot-l b-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="b-slot-t">Önce tarih seçin</span></button></div>
+      <div class="slots full" id="slots" hidden>
+        <div class="slots-h"><b id="slotDay">Saat aralığı seçin</b><span id="slotHint">Başlangıç saatine, ardından bitiş saatine dokunun.</span></div>
+        <div class="sgrid" id="sgrid" role="group" aria-label="Saatlik dilimler"></div>
+        <div class="slots-f"><button type="button" class="mini" id="allDay">Tüm gün (08:00 – 24:00)</button><button type="button" class="mini" id="slotClear">Temizle</button><button type="button" class="btn lux" id="slotOk">Tamam</button></div>
+      </div>
+      <label class="full">Mekan adı<input id="b-place" required placeholder="Örn. Bahçe düğün salonu"></label>
+      <label class="full">Notunuz<textarea id="b-note" required placeholder="Davetli sayısı, istediğiniz özel kareler, albüm tercihi..."></textarea></label>
+      <p class="warn full" id="b-warn" aria-live="polite"></p>
+      <label class="check full"><input type="checkbox" id="b-kvkk" required>Bilgilerimin randevu talebim için kullanılmasını ve benimle iletişime geçilmesini onaylıyorum.</label>
+      <div class="full"><button class="btn lux" type="submit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 15.3l2-.3z" fill="currentColor" stroke="none"/></svg>Randevu Talebi Gönder</button></div>
+      <div id="b-ok" class="full" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="yorumlar">
+  <div class="in rv">
+    <div>
+      <h2>Müşteri yorumları</h2>
+      <p class="lead">Yorumlar, etkinliğinin ardından kendisine özel kod verilen müşterilerimiz tarafından yazılır.</p>
+      <div class="score"><b id="avg">–</b><div><div class="stars" id="avgStars">☆☆☆☆☆</div><span class="meta" id="cnt">Henüz yorum yok</span></div></div>
+      <div class="rgate" id="rgate">
+        <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="3"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/><circle class="f" cx="24" cy="29.5" r="2.4"/><path d="M24 31.5v3.5"/></svg></span>
+        <div class="rg-t"><b>Yorum yazmak müşterilerimize özel</b><span>Etkinliğinizin ardından size verilen kodla giriş yapın.</span></div>
+        <button class="btn lux" type="button" id="openGate">Kodumu gir</button>
+      </div>
+      <form class="rform" id="rform" hidden novalidate>
+        <div class="rwho" id="rwho"></div>
+        <label><span>Adınız <i>*</i></span><input id="r-name" required></label>
+        <fieldset class="rate" id="rate"><legend>Puanınız <i style="color:var(--gold);font-style:normal">*</i></legend></fieldset>
+        <label><span>Yorumunuz <i>*</i></span><textarea id="r-text" required placeholder="Çekim deneyiminizi anlatın"></textarea></label>
+        <div><button class="btn" type="submit">Yorumu Gönder</button></div>
+        <div id="r-msg" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="list" id="rlist"></div>
+  </div>
+</section>
+
+<section class="band svc" id="iletisim">
+  <div class="in">
+    <h2>İletişim</h2>
+    <p class="lead">Merak ettiğiniz her şey için çekinmeden arayabilir veya yazabilirsiniz.</p>
+    <div class="ct">
+      <a href="tel:+905550000000"><small>Telefon</small><span>0555 000 00 00</span></a>
+      <a href="https://wa.me/905550000000"><small>WhatsApp</small><span>0555 000 00 00</span></a>
+      <a href="https://instagram.com/"><small>Instagram</small><span>@eckifotograf</span></a>
+      <div><small>E-posta</small><span>info@eckifotograf.com</span></div>
+    </div>
+    <p class="note">İletişim bilgileri örnektir, kendi bilgilerinizle değiştirilecek.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px 28px">
+  <div class="in foot">
+    <a class="logo slot" href="#anasayfa" aria-label="ECKİ Fotoğraf anasayfa"></a>
+    <nav aria-label="Alt menü">
+      <a href="#hizmetler">Hizmetler</a><a href="#arsiv">Arşiv</a><a href="#randevu">Randevu</a><a href="#yorumlar">Yorumlar</a><a href="#panel">Yönetim paneli</a>
+    </nav>
+    <p class="copy">© 2026 ECKİ Fotoğraf. Tüm hakları saklıdır.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+  <button class="lbb lbx" id="lbx" aria-label="Kapat">×</button>
+  <button class="lbb lbp" id="lbp" aria-label="Önceki">‹</button>
+  <button class="lbb lbn" id="lbn" aria-label="Sonraki">›</button>
+  <figure><div class="pic" id="lbpic"></div><figcaption id="lbcap"></figcaption></figure>
+</div>
+
+<div class="cg" id="nt" role="alertdialog" aria-modal="true" aria-labelledby="ntT" aria-describedby="ntM" hidden>
+  <div class="cg-card err" id="ntCard">
+    <button class="cg-x" id="ntX" type="button" aria-label="Kapat">×</button>
+    <span class="ico bad"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="3"/><path d="M8 19h32M16 7v7M32 7v7"/><path d="M19.5 25.5l9 9M28.5 25.5l-9 9" stroke-width="2.2"/></svg></span>
+    <h3 id="ntT">Tarih seçilemiyor</h3>
+    <p id="ntM"></p>
+    <div class="cg-row"><button class="btn lux" type="button" id="ntOk">Tarihi Yeniden Seç</button></div>
+  </div>
+</div>
+
+<div class="cg" id="cg" role="dialog" aria-modal="true" aria-labelledby="cgT" hidden>
+  <div class="cg-card" id="cgCard">
+    <button class="cg-x" id="cgX" type="button" aria-label="Kapat">×</button>
+    <div class="cg-view" data-v="ask">
+      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16.5" cy="24" r="7.5"/><circle cx="16.5" cy="24" r="3" opacity=".6"/><path d="M24 24h17.5M35.5 24v5.5M40.5 24v4"/></svg></span>
+      <h3 id="cgT">Yorum Kodu</h3>
+      <p>Etkinliğinizin ardından size iletilen özel kodu girin, yorum sayfanız açılsın.</p>
+      <div class="cboxes" role="group" aria-label="Yorum kodu">
+        <span class="cpre">ECK –</span>
+        <input class="cbox" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kodun 1. karakteri">
+        <input class="cbox" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kodun 2. karakteri">
+        <input class="cbox" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kodun 3. karakteri">
+        <input class="cbox" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kodun 4. karakteri">
+      </div>
+      <button class="btn lux" type="button" id="cgGo">Kodu Doğrula</button>
+      <small>Kodunuz yok mu? <a href="#iletisim" class="cg-c">Bize ulaşın</a> · Taslak deneme kodu: ECK-DEMO</small>
+    </div>
+    <div class="cg-view" data-v="bad" hidden>
+      <span class="ico bad" id="bIco"></span>
+      <h3 id="bT">Kod doğrulanamadı</h3>
+      <p id="bM"></p>
+      <div class="tries" id="tries" aria-hidden="true"></div>
+      <div class="cg-row"><button class="btn lux" type="button" id="retry">Tekrar Dene</button><a class="btn ghost cg-c" href="#iletisim">Bize Ulaşın</a></div>
+    </div>
+    <div class="cg-view" data-v="ok" hidden>
+      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M17 24.5l5 5 9-10" stroke-width="2.2"/></svg></span>
+      <h3>Kod doğrulandı</h3>
+      <p id="okM"></p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel" aria-label="Yönetim paneli">
+  <div class="ptop"><a class="logo slot" href="#anasayfa" aria-label="Siteye dön"></a><a class="mini" href="#anasayfa" style="display:inline-grid;place-items:center;text-decoration:none">Siteye dön</a></div>
+  <form class="gate" id="gate">
+    <h2 style="font-size:32px">Panele giriş</h2>
+    <label>Şifre<input id="pin" type="password" autocomplete="current-password"></label>
+    <button class="btn" type="submit">Giriş</button>
+    <p class="note">Taslak şifresi: 1234. Yayına alırken gerçek kullanıcı girişi eklenecek.</p>
+    <p id="pinmsg" class="warn"></p>
+  </form>
+  <div class="band" id="pbody" hidden style="padding-top:28px">
+    <div class="in">
+      <div class="stats" id="stats"></div>
+      <div class="tabs" id="ptabs" role="group" aria-label="Panel bölümleri">
+        <button class="chip" data-t="b" aria-pressed="true">Randevular</button>
+        <button class="chip" data-t="r" aria-pressed="false">Yorumlar</button>
+        <button class="chip" data-t="p" aria-pressed="false">Arşiv fotoğrafları</button>
+      </div>
+      <div id="pview"></div>
+      <p class="note">Taslakta veriler yalnızca bu tarayıcıda saklanır. Yayına alırken bir sunucu ve veritabanına bağlanacak.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G='#e2b43b',C='#f4efe4',R='#d98b9b';
+const CATS={dugun:'Düğün',nisan:'Nişan',kina:'Kına',ozel:'Özel Gün',etkinlik:'Etkinlik'};
+const ST=['Bekliyor','Onaylandı','Tamamlandı','İptal'];
+const STC={'Bekliyor':'#f3cd5c','Onaylandı':'#7fc8a9','Tamamlandı':'#9db8ff','İptal':'#d9534f'};
+const S={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let bookings=S.get('ecki.bookings',[]),reviews=S.get('ecki.reviews',[]),photos=S.get('ecki.photos',[]);
+const rng=seed=>{let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const trDate=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${d}.${m}.${y}`};
+
+/* services */
+const ICON={
+dugun:'<circle cx="15.5" cy="11.5" r="4.2"/><path d="M7.5 41V28.5c0-4.6 3.6-8 8-8s8 3.4 8 8V41"/><path d="M15.5 20.5l-3.2 6.8 3.2 5.2 3.2-5.2z"/><path class="f" d="M13.4 22.6l2.1 1 2.1-1v2.3l-2.1-1-2.1 1z"/><path d="M11.5 41V33M19.5 41V33" opacity=".5"/><circle cx="32.5" cy="11.5" r="4"/><path d="M29.6 9.2c3.6-3 8.6-1.6 9.9 3.2l2.6 15.6" opacity=".7"/><path d="M29.8 19.8h5.4l1 6.4 6 14.8H22.8l6-14.8z"/><path d="M28.8 26.2h7.4" opacity=".55"/><circle class="f" cx="30.2" cy="27.6" r="2.1"/><circle class="f" cx="32.6" cy="28.3" r="1.6"/>',
+nisan:'<circle cx="24" cy="32.5" r="10.5"/><circle cx="24" cy="32.5" r="8" opacity=".45"/><path d="M18.5 9.5h11l4 5-9.5 8-9.5-8z"/><path d="M14 14.5h20M21.5 9.5l-1.6 5 4.1 8M26.5 9.5l1.6 5-4.1 8"/><path class="f" d="M38.5 6l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
+kina:'<path class="h" d="M24 7.2c-6 0-9.4 5-10 11-.5 5.6-1.8 9.6-4 12.8h28c-2.2-3.2-3.5-7.2-4-12.8-.6-6-4-11-10-11z"/><path d="M19.6 22.5c-.7 3.4-1.6 5.8-3.2 8.3M28.4 22.5c.7 3.4 1.6 5.8 3.2 8.3M24 23.5v7.3" stroke="#7d1014" stroke-width="1.2" opacity=".85"/><path d="M15.1 18.8c2.5 1.5 5.5 2.3 8.9 2.3s6.4-.8 8.9-2.3" stroke="#f6d77a" stroke-opacity=".6"/><path d="M10 31.2h28" stroke-dasharray="0 2.4" stroke-width="1.9"/><path class="f" d="M19 9.3l1.6-3.5 2.1 2.3L24 4.4l1.3 3.7 2.1-2.3L29 9.3c-1.5.6-3.2.9-5 .9s-3.5-.3-5-.9z"/><path d="M13 31.6l-3 10.9h28l-3-10.9"/><circle class="f" cx="19" cy="37" r="1.1"/><circle class="f" cx="29" cy="37" r="1.1"/><circle class="f" cx="24" cy="38.6" r="1.1"/><rect x="2.8" y="31" width="3.6" height="11.5" rx=".8"/><path class="f" d="M4.6 24.6c1.7 2 1.7 3.8 0 4.9-1.7-1.1-1.7-2.9 0-4.9z"/><rect x="41.6" y="31" width="3.6" height="11.5" rx=".8"/><path class="f" d="M43.4 24.6c1.7 2 1.7 3.8 0 4.9-1.7-1.1-1.7-2.9 0-4.9z"/>',
+ozel:'<rect x="11" y="29" width="26" height="11" rx="1.5"/><path d="M11 32.4q2.6 2.8 5.2 0t5.2 0 5.2 0 5.2 0 5.2 0" opacity=".65"/><rect x="16" y="20.5" width="16" height="8.5" rx="1.5"/><path d="M16 23.6q2 2.4 4 0t4 0 4 0 4 0" opacity=".65"/><path d="M7.5 40.5h33"/><path d="M20.5 20.5v-3.6M24 20.5v-3.6M27.5 20.5v-3.6"/><path class="f" d="M20.5 12.6c1.1 1.3 1.1 2.4 0 3.1-1.1-.7-1.1-1.8 0-3.1zM24 12.6c1.1 1.3 1.1 2.4 0 3.1-1.1-.7-1.1-1.8 0-3.1zM27.5 12.6c1.1 1.3 1.1 2.4 0 3.1-1.1-.7-1.1-1.8 0-3.1z"/><ellipse class="f" cx="8" cy="9" rx="4.6" ry="5.6"/><path class="f" d="M7 14.4h2l-1 1.3z"/><path d="M8 15.8c0 3.4 2.6 4.6 8 6" opacity=".7"/><ellipse cx="40" cy="8.5" rx="4.6" ry="5.6"/><path d="M38.2 6.2c.4-1 1-1.6 1.8-1.9" opacity=".7"/><path d="M39 13.9h2l-1 1.3z"/><path d="M40 15.3c0 3.6-2.6 5-8 6.4" opacity=".7"/>',
+etkinlik:'<rect x="28.5" y="3.5" width="9" height="14" rx="4.5"/><path d="M29.2 7.6h7.6M28.8 10.6h8.4M29.2 13.6h7.6" opacity=".55"/><path d="M25.5 12.8v1.8a7.5 7.5 0 0 0 15 0v-1.8"/><path d="M33 22.2V36"/><path d="M28 41h10M33 36l-4 5M33 36l4 5"/><path d="M4.5 27a2.5 2.5 0 0 1 2.5-2.5h3.5l2-3h7l2 3h3.5a2.5 2.5 0 0 1 2.5 2.5v11.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z" fill="#14100b"/><circle cx="16" cy="32.8" r="5.6"/><circle cx="16" cy="32.8" r="3" opacity=".6"/><path class="f" d="M14.6 31.4a1.1 1.1 0 1 0 .1 0z"/><path class="f" d="M22.6 26.4h2.4v1.6h-2.4z"/><path d="M7.5 22.4h3" />'};
+const SVC=[
+['dugun','Düğün Çekimi','Hazırlıktan ilk dansa, düğün gününüzün her anını zamansız karelere dönüştürüyoruz.',['Dış çekim','Nikah ve ilk dans çekimi','Sinematik düğün klibi','Düzenlenmiş dijital albüm']],
+['nisan','Nişan Çekimi','Yüzüklerin takıldığı o heyecanlı anı ve ailenizin mutluluğunu doğal karelerle saklıyoruz.',['Çift portre çekimi','Yüzük takma anı','Aile ve misafir kareleri','Kısa video klip']],
+['kina','Kına Gecesi','Al duvak, kına seremonisi ve eğlencenin coşkusu.',['Al duvaklı gelin portresi','Mum ve tepsi detayları','Kına yakma seremonisi','Halay ve eğlence kareleri']],
+['ozel','Özel Günler','Doğum günü, baby shower, evlilik teklifi, yıl dönümü.',['Doğum günü kutlaması','Baby shower','Sürpriz evlilik teklifi','Yıl dönümü çekimi']],
+['etkinlik','Etkinlik ve Kurumsal','Lansman, mezuniyet, konser ve kurumsal davetler.',['Konuşmacı kareleri','Mezuniyet töreni çekimi','Kurumsal tanıtım çekimi','Aynı gün hızlı teslim']]];
+const GOFX='<svg class="gofx" aria-hidden="true"><g class="comet">'+[[30,6,.16,'#a77cff'],[30,2,.14,'#a77cff'],[22,2.4,.18,'#a77cff'],[15,2.8,.24,'#b48cff'],[9,3.2,.32,'#c3a2ff'],[4,3.6,.5,'#d4bbff'],[2,4,.9,'#efe4ff']].map(([L,w,o,c])=>`<rect class="cm" x="0" y="0" width="100%" height="100%" pathLength="100" stroke="${c}" stroke-width="${w}" opacity="${o}" style="stroke-dasharray:${L} ${100-L}" data-o="${L-30}"/>`).join('')+'</g></svg>';
+const GOLDFX='<svg class="gofx" aria-hidden="true"><g class="comet">'+[[30,12,.10,'#f3cd5c'],[30,2,.10,'#f6d36a'],[24,2.4,.12,'#f6d36a'],[18,2.8,.14,'#f6d36a'],[13,3.2,.17,'#f6d36a'],[9,3.6,.22,'#f6d36a'],[5,4,.32,'#f8dc84'],[2,4.4,.85,'#fff3c4']].map(([L,w,o,c])=>`<rect class="cm" x="0" y="0" width="100%" height="100%" pathLength="100" stroke="${c}" stroke-width="${w}" opacity="${o}" style="stroke-dasharray:${L} ${100-L}" data-o="${L-30}"/>`).join('')+'</g></svg>';
+$$('.ct>a,.ct>div').forEach(el=>el.insertAdjacentHTML('afterbegin',GOLDFX));
+$('#cards').innerHTML=SVC.map(([k,t,d,l])=>`<article class="card" id="hizmet-${k}"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg></span><h3>${t}</h3><p>${d}</p><span class="cdiv" aria-hidden="true"><i></i></span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" data-k="${k}">${GOFX}<span>Bu çekim için randevu al</span></button></article>`).join('');
+$('#b-type').innerHTML='<option value="">Seçin</option>'+SVC.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$$('.menu a').forEach((a,i)=>a.href='#hizmet-'+SVC[i][0]);
+{const sc=$('#cards'),step=d=>{const c=sc.querySelector('.card');sc.scrollBy({left:d*((c?c.offsetWidth:280)+16),behavior:'smooth'})};
+$('#cPrev').onclick=()=>step(-1);$('#cNext').onclick=()=>step(1);
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});sc.tabIndex=0;}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;$('#b-type').value=b.dataset.k;location.hash='randevu';$('#b-name').focus({preventScroll:true})});
+
+/* archive art */
+const MOTIF={
+dugun:r=>{let s=`<path d="M90 500V260a110 110 0 0 1 220 0v240" fill="none" stroke="${G}" stroke-width="5"/>`;for(let t=0;t<=16;t++){const a=Math.PI*t/16;s+=`<circle cx="${(200-110*Math.cos(a))|0}" cy="${(260-110*Math.sin(a))|0}" r="${(8+r()*8)|0}" fill="${[C,R,G][t%3]}"/>`}for(let y=290;y<480;y+=46)s+=`<circle cx="90" cy="${y}" r="9" fill="${C}"/><circle cx="310" cy="${y+20}" r="9" fill="${R}"/>`;return s+`<circle cx="180" cy="318" r="15" fill="${C}"/><path d="M168 318q-8 60-34 150" stroke="${C}" stroke-width="4" fill="none" opacity=".5"/><path d="M180 334L144 500H216Z" fill="${C}"/><circle cx="226" cy="312" r="15" fill="#c9b48a"/><path d="M208 330h36l6 170h-48z" fill="#0b0b0b" stroke="${G}" stroke-width="2"/>`},
+nisan:r=>`<circle cx="170" cy="300" r="66" fill="none" stroke="${G}" stroke-width="16"/><circle cx="238" cy="314" r="60" fill="none" stroke="${C}" stroke-width="11"/><path d="M170 202l20 22-20 26-20-26z" fill="#fff" opacity=".92"/><path d="M150 224h40" stroke="${G}" stroke-width="2"/><path d="M50 450C140 400 260 480 350 420" stroke="${R}" stroke-width="12" fill="none" opacity=".75" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<circle cx="${(60+r()*280)|0}" cy="${(100+r()*80)|0}" r="3" fill="#fff"/>`).join('')}`,
+kina:r=>{let s=`<path d="M70 480Q200 90 330 480Z" fill="#8f1026"/><path d="M70 480Q200 90 330 480" fill="none" stroke="${G}" stroke-width="5" stroke-dasharray="0 14" stroke-linecap="round"/>`;for(let i=0;i<20;i++){const y=230+r()*200,w=(y-180)*.34;s+=`<circle cx="${(200+(r()-.5)*w*2)|0}" cy="${y|0}" r="2.5" fill="${G}" opacity=".8"/>`}s+=`<ellipse cx="200" cy="462" rx="130" ry="24" fill="${G}"/><ellipse cx="200" cy="456" rx="112" ry="15" fill="#5a3d0c"/>`;[140,200,260].forEach((x,i)=>s+=`<rect x="${x-8}" y="${404-i%2*12}" width="16" height="${50+i%2*12}" fill="${C}"/><path d="M${x} ${384-i%2*12}c7 9 7 16 0 20-7-4-7-11 0-20z" fill="#ffcf5a"/><circle cx="${x}" cy="${396-i%2*12}" r="20" fill="#ffcf5a" opacity=".18"/>`);return s},
+ozel:r=>{let s='';[[110,110,R],[290,90,G],[200,60,C]].forEach(([x,y,c])=>s+=`<path d="M${x} ${y+52}q-10 60 ${(r()-.5)*40|0} 150" stroke="${C}" stroke-opacity=".5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="38" ry="46" fill="${c}"/><ellipse cx="${x-12}" cy="${y-16}" rx="8" ry="12" fill="#fff" opacity=".45"/>`);s+=`<rect x="110" y="390" width="180" height="96" fill="${C}"/><rect x="140" y="330" width="120" height="60" fill="${C}"/><rect x="168" y="290" width="64" height="40" fill="${C}"/><path d="M110 410c30 16 60-16 90 0s60 16 90 0M140 346c20 12 40-12 60 0s40 12 60 0" stroke="${G}" stroke-width="5" fill="none"/>`;[182,200,218].forEach(x=>s+=`<rect x="${x-3}" y="262" width="6" height="28" fill="${G}"/><path d="M${x} 248c5 6 5 11 0 14-5-3-5-8 0-14z" fill="#ffcf5a"/>`);return s+`<rect x="80" y="486" width="240" height="8" fill="${G}"/>`},
+etkinlik:r=>{let s='';[90,200,310].forEach(x=>s+=`<path d="M${x} 0L${x-95} 410H${x+95}Z" fill="${G}" opacity=".13"/><circle cx="${x}" cy="8" r="14" fill="${C}"/>`);s+=`<rect x="0" y="400" width="400" height="14" fill="${G}"/><rect x="170" y="330" width="60" height="70" fill="#0b0b0b" stroke="${G}" stroke-width="2"/><circle cx="200" cy="316" r="14" fill="#c9b48a"/>`;for(let x=10;x<420;x+=36){const y=470+r()*16;s+=`<circle cx="${x}" cy="${y|0}" r="18" fill="#050505" stroke="${G}" stroke-opacity=".5"/><rect x="${x-22}" y="${(y+14)|0}" width="44" height="40" fill="#050505"/>`}return s}};
+const TINT={dugun:'#3a2b14',nisan:'#33212a',kina:'#3a1418',ozel:'#33280f',etkinlik:'#2a2008'};
+function art(cat,i){const r=rng(i*97+7),id='ag'+i;let b='';for(let k=0;k<10;k++)b+=`<circle cx="${(r()*400)|0}" cy="${(r()*500)|0}" r="${(8+r()*40)|0}" fill="${G}" opacity="${(.05+r()*.16).toFixed(2)}"/>`;return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TINT[cat]}"/><stop offset="1" stop-color="#070707"/></linearGradient></defs><rect width="400" height="500" fill="url(#${id})"/>${b}${MOTIF[cat](r)}</svg>`}
+const SAMPLE=[['dugun','Bahçe düğünü, gün batımı',1],['nisan','Yüzük anı',0],['kina','Al duvak ve kına tepsisi',1],['ozel','Doğum günü pastası',0],['etkinlik','Sahne ve ışıklar',0],['dugun','Çiçekli tören takı',0],['nisan','Nişan masası',1],['kina','Mumlar ve seremoni',0],['etkinlik','Mezuniyet töreni',1],['ozel','Baby shower',0],['dugun','İlk dans',0],['ozel','Evlilik teklifi',0]];
+let filter='all',shown=[];
+function items(){return [...photos.map(p=>({cat:p.cat,title:p.title,src:p.src,tall:0})),...SAMPLE.map(([cat,title,tall],i)=>({cat,title,tall,i}))]}
+function picHTML(it,k){return it.src?`<img src="${esc(it.src)}" alt="${esc(it.title)}">`:art(it.cat,it.i*10+k)}
+function renderChips(){$('#chips').innerHTML=[['all','Tümü'],...Object.entries(CATS)].map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${t}</button>`).join('')}
+function renderGrid(){shown=items().filter(it=>filter==='all'||it.cat===filter);$('#grid').innerHTML=shown.length?shown.map((it,n)=>`<figure class="tile"><button class="hit" data-n="${n}" aria-label="${esc(it.title)} fotoğrafını aç">${picHTML(it,n)}</button><figcaption><small>${CATS[it.cat]}</small><span>${esc(it.title)}</span></figcaption></figure>`).join(''):'<div class="empty">Bu kategoride henüz fotoğraf yok.</div>'}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;renderChips();renderGrid()});
+let cur=0;const lb=$('#lb');
+function openLb(n){cur=(n+shown.length)%shown.length;const it=shown[cur];$('#lbpic').innerHTML=picHTML(it,900+cur);$('#lbcap').innerHTML=`<small>${CATS[it.cat]}</small>${esc(it.title)}`;lb.classList.add('open');$('#lbx').focus()}
+const closeLb=()=>lb.classList.remove('open');
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)openLb(+b.dataset.n)});
+$('#lbx').onclick=closeLb;$('#lbp').onclick=()=>openLb(cur-1);$('#lbn').onclick=()=>openLb(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(cur-1);if(e.key==='ArrowRight')openLb(cur+1)});
+
+/* booking */
+const ILLER=[["Adana",["Aladağ","Ceyhan","Çukurova","Feke","İmamoğlu","Karaisalı","Karataş","Kozan","Pozantı","Saimbeyli","Sarıçam","Seyhan","Tufanbeyli","Yumurtalık","Yüreğir"]],["Adıyaman",["Besni","Çelikhan","Gerger","Gölbaşı","Kahta","Merkez","Samsat","Sincik","Tut"]],["Afyonkarahisar",["Başmakçı","Bayat","Bolvadin","Çay","Çobanlar","Dazkırı","Dinar","Emirdağ","Evciler","Hocalar","İhsaniye","İscehisar","Kızılören","Merkez","Sandıklı","Sinanpaşa","Sultandağı","Şuhut"]],["Ağrı",["Diyadin","Doğubayazıt","Eleşkirt","Hamur","Merkez","Patnos","Taşlıçay","Tutak"]],["Aksaray",["Ağaçören","Eskil","Gülağaç","Güzelyurt","Merkez","Ortaköy","Sarıyahşi","Sultanhanı"]],["Amasya",["Göynücek","Gümüşhacıköy","Hamamözü","Merkez","Merzifon","Suluova","Taşova"]],["Ankara",["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kahramankazan","Kalecik","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"]],["Antalya",["Akseki","Aksu","Alanya","Demre","Döşemealtı","Elmalı","Finike","Gazipaşa","Gündoğmuş","İbradı","Kaş","Kemer","Kepez","Konyaaltı","Korkuteli","Kumluca","Manavgat","Muratpaşa","Serik"]],["Ardahan",["Çıldır","Damal","Göle","Hanak","Merkez","Posof"]],["Artvin",["Ardanuç","Arhavi","Borçka","Hopa","Kemalpaşa","Merkez","Murgul","Şavşat","Yusufeli"]],["Aydın",["Bozdoğan","Buharkent","Çine","Didim","Efeler","Germencik","İncirliova","Karacasu","Karpuzlu","Koçarlı","Köşk","Kuşadası","Kuyucak","Nazilli","Söke","Sultanhisar","Yenipazar"]],["Balıkesir",["Altıeylül","Ayvalık","Balya","Bandırma","Bigadiç","Burhaniye","Dursunbey","Edremit","Erdek","Gömeç","Gönen","Havran","İvrindi","Karesi","Kepsut","Manyas","Marmara","Savaştepe","Sındırgı","Susurluk"]],["Bartın",["Amasra","Kurucaşile","Merkez","Ulus"]],["Batman",["Beşiri","Gercüş","Hasankeyf","Kozluk","Merkez","Sason"]],["Bayburt",["Aydıntepe","Demirözü","Merkez"]],["Bilecik",["Bozüyük","Gölpazarı","İnhisar","Merkez","Osmaneli","Pazaryeri","Söğüt","Yenipazar"]],["Bingöl",["Adaklı","Genç","Karlıova","Kiğı","Merkez","Solhan","Yayladere","Yedisu"]],["Bitlis",["Adilcevaz","Ahlat","Güroymak","Hizan","Merkez","Mutki","Tatvan"]],["Bolu",["Dörtdivan","Gerede","Göynük","Kıbrıscık","Mengen","Merkez","Mudurnu","Seben","Yeniçağa"]],["Burdur",["Ağlasun","Altınyayla","Bucak","Çavdır","Çeltikçi","Gölhisar","Karamanlı","Kemer","Merkez","Tefenni","Yeşilova"]],["Bursa",["Büyükorhan","Gemlik","Gürsu","Harmancık","İnegöl","İznik","Karacabey","Keles","Kestel","Mudanya","Mustafakemalpaşa","Nilüfer","Orhaneli","Orhangazi","Osmangazi","Yenişehir","Yıldırım"]],["Çanakkale",["Ayvacık","Bayramiç","Biga","Bozcaada","Çan","Eceabat","Ezine","Gelibolu","Gökçeada","Lapseki","Merkez","Yenice"]],["Çankırı",["Atkaracalar","Bayramören","Çerkeş","Eldivan","Ilgaz","Kızılırmak","Korgun","Kurşunlu","Merkez","Orta","Şabanözü","Yapraklı"]],["Çorum",["Alaca","Bayat","Boğazkale","Dodurga","İskilip","Kargı","Laçin","Mecitözü","Merkez","Oğuzlar","Ortaköy","Osmancık","Sungurlu","Uğurludağ"]],["Denizli",["Acıpayam","Babadağ","Baklan","Bekilli","Beyağaç","Bozkurt","Buldan","Çal","Çameli","Çardak","Çivril","Güney","Honaz","Kale","Merkezefendi","Pamukkale","Sarayköy","Serinhisar","Tavas"]],["Diyarbakır",["Bağlar","Bismil","Çermik","Çınar","Çüngüş","Dicle","Eğil","Ergani","Hani","Hazro","Kayapınar","Kocaköy","Kulp","Lice","Silvan","Sur","Yenişehir"]],["Düzce",["Akçakoca","Cumayeri","Çilimli","Gölyaka","Gümüşova","Kaynaşlı","Merkez","Yığılca"]],["Edirne",["Enez","Havsa","İpsala","Keşan","Lalapaşa","Meriç","Merkez","Süloğlu","Uzunköprü"]],["Elazığ",["Ağın","Alacakaya","Arıcak","Baskil","Karakoçan","Keban","Kovancılar","Maden","Merkez","Palu","Sivrice"]],["Erzincan",["Çayırlı","İliç","Kemah","Kemaliye","Merkez","Otlukbeli","Refahiye","Tercan","Üzümlü"]],["Erzurum",["Aşkale","Aziziye","Çat","Hınıs","Horasan","İspir","Karaçoban","Karayazı","Köprüköy","Narman","Oltu","Olur","Palandöken","Pasinler","Pazaryolu","Şenkaya","Tekman","Tortum","Uzundere","Yakutiye"]],["Eskişehir",["Alpu","Beylikova","Çifteler","Günyüzü","Han","İnönü","Mahmudiye","Mihalgazi","Mihalıççık","Odunpazarı","Sarıcakaya","Seyitgazi","Sivrihisar","Tepebaşı"]],["Gaziantep",["Araban","İslahiye","Karkamış","Nizip","Nurdağı","Oğuzeli","Şahinbey","Şehitkamil","Yavuzeli"]],["Giresun",["Alucra","Bulancak","Çamoluk","Çanakçı","Dereli","Doğankent","Espiye","Eynesil","Görele","Güce","Keşap","Merkez","Piraziz","Şebinkarahisar","Tirebolu","Yağlıdere"]],["Gümüşhane",["Kelkit","Köse","Kürtün","Merkez","Şiran","Torul"]],["Hakkari",["Çukurca","Derecik","Merkez","Şemdinli","Yüksekova"]],["Hatay",["Altınözü","Antakya","Arsuz","Belen","Defne","Dörtyol","Erzin","Hassa","İskenderun","Kırıkhan","Kumlu","Payas","Reyhanlı","Samandağ","Yayladağı"]],["Iğdır",["Aralık","Karakoyunlu","Merkez","Tuzluca"]],["Isparta",["Aksu","Atabey","Eğirdir","Gelendost","Gönen","Keçiborlu","Merkez","Senirkent","Sütçüler","Şarkikaraağaç","Uluborlu","Yalvaç","Yenişarbademli"]],["İstanbul",["Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy","Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece","Çatalca","Çekmeköy","Esenler","Esenyurt","Eyüpsultan","Fatih","Gaziosmanpaşa","Güngören","Kadıköy","Kağıthane","Kartal","Küçükçekmece","Maltepe","Pendik","Sancaktepe","Sarıyer","Silivri","Sultanbeyli","Sultangazi","Şile","Şişli","Tuzla","Ümraniye","Üsküdar","Zeytinburnu"]],["İzmir",["Aliağa","Balçova","Bayındır","Bayraklı","Bergama","Beydağ","Bornova","Buca","Çeşme","Çiğli","Dikili","Foça","Gaziemir","Güzelbahçe","Karabağlar","Karaburun","Karşıyaka","Kemalpaşa","Kınık","Kiraz","Konak","Menderes","Menemen","Narlıdere","Ödemiş","Seferihisar","Selçuk","Tire","Torbalı","Urla"]],["Kahramanmaraş",["Afşin","Andırın","Çağlayancerit","Dulkadiroğlu","Ekinözü","Elbistan","Göksun","Nurhak","Onikişubat","Pazarcık","Türkoğlu"]],["Karabük",["Eflani","Eskipazar","Merkez","Ovacık","Safranbolu","Yenice"]],["Karaman",["Ayrancı","Başyayla","Ermenek","Kazımkarabekir","Merkez","Sarıveliler"]],["Kars",["Akyaka","Arpaçay","Digor","Kağızman","Merkez","Sarıkamış","Selim","Susuz"]],["Kastamonu",["Abana","Ağlı","Araç","Azdavay","Bozkurt","Cide","Çatalzeytin","Daday","Devrekani","Doğanyurt","Hanönü","İhsangazi","İnebolu","Küre","Merkez","Pınarbaşı","Seydiler","Şenpazar","Taşköprü","Tosya"]],["Kayseri",["Akkışla","Bünyan","Develi","Felahiye","Hacılar","İncesu","Kocasinan","Melikgazi","Özvatan","Pınarbaşı","Sarıoğlan","Sarız","Talas","Tomarza","Yahyalı","Yeşilhisar"]],["Kırıkkale",["Bahşılı","Balışeyh","Çelebi","Delice","Karakeçili","Keskin","Merkez","Sulakyurt","Yahşihan"]],["Kırklareli",["Babaeski","Demirköy","Kofçaz","Lüleburgaz","Merkez","Pehlivanköy","Pınarhisar","Vize"]],["Kırşehir",["Akçakent","Akpınar","Boztepe","Çiçekdağı","Kaman","Merkez","Mucur"]],["Kilis",["Elbeyli","Merkez","Musabeyli","Polateli"]],["Kocaeli",["Başiskele","Çayırova","Darıca","Derince","Dilovası","Gebze","Gölcük","İzmit","Kandıra","Karamürsel","Kartepe","Körfez"]],["Konya",["Ahırlı","Akören","Akşehir","Altınekin","Beyşehir","Bozkır","Cihanbeyli","Çeltik","Çumra","Derbent","Derebucak","Doğanhisar","Emirgazi","Ereğli","Güneysınır","Hadim","Halkapınar","Hüyük","Ilgın","Kadınhanı","Karapınar","Karatay","Kulu","Meram","Sarayönü","Selçuklu","Seydişehir","Taşkent","Tuzlukçu","Yalıhüyük","Yunak"]],["Kütahya",["Altıntaş","Aslanapa","Çavdarhisar","Domaniç","Dumlupınar","Emet","Gediz","Hisarcık","Merkez","Pazarlar","Simav","Şaphane","Tavşanlı"]],["Malatya",["Akçadağ","Arapgir","Arguvan","Battalgazi","Darende","Doğanşehir","Doğanyol","Hekimhan","Kale","Kuluncak","Pütürge","Yazıhan","Yeşilyurt"]],["Manisa",["Ahmetli","Akhisar","Alaşehir","Demirci","Gölmarmara","Gördes","Kırkağaç","Köprübaşı","Kula","Salihli","Sarıgöl","Saruhanlı","Selendi","Soma","Şehzadeler","Turgutlu","Yunusemre"]],["Mardin",["Artuklu","Dargeçit","Derik","Kızıltepe","Mazıdağı","Midyat","Nusaybin","Ömerli","Savur","Yeşilli"]],["Mersin",["Akdeniz","Anamur","Aydıncık","Bozyazı","Çamlıyayla","Erdemli","Gülnar","Mezitli","Mut","Silifke","Tarsus","Toroslar","Yenişehir"]],["Muğla",["Bodrum","Dalaman","Datça","Fethiye","Kavaklıdere","Köyceğiz","Marmaris","Menteşe","Milas","Ortaca","Seydikemer","Ula","Yatağan"]],["Muş",["Bulanık","Hasköy","Korkut","Malazgirt","Merkez","Varto"]],["Nevşehir",["Acıgöl","Avanos","Derinkuyu","Gülşehir","Hacıbektaş","Kozaklı","Merkez","Ürgüp"]],["Niğde",["Altunhisar","Bor","Çamardı","Çiftlik","Merkez","Ulukışla"]],["Ordu",["Akkuş","Altınordu","Aybastı","Çamaş","Çatalpınar","Çaybaşı","Fatsa","Gölköy","Gülyalı","Gürgentepe","İkizce","Kabadüz","Kabataş","Korgan","Kumru","Mesudiye","Perşembe","Ulubey","Ünye"]],["Osmaniye",["Bahçe","Düziçi","Hasanbeyli","Kadirli","Merkez","Sumbas","Toprakkale"]],["Rize",["Ardeşen","Çamlıhemşin","Çayeli","Derepazarı","Fındıklı","Güneysu","Hemşin","İkizdere","İyidere","Kalkandere","Merkez","Pazar"]],["Sakarya",["Adapazarı","Akyazı","Arifiye","Erenler","Ferizli","Geyve","Hendek","Karapürçek","Karasu","Kaynarca","Kocaali","Pamukova","Sapanca","Serdivan","Söğütlü","Taraklı"]],["Samsun",["Alaçam","Asarcık","Atakum","Ayvacık","Bafra","Canik","Çarşamba","Havza","İlkadım","Kavak","Ladik","Salıpazarı","Tekkeköy","Terme","Vezirköprü","Yakakent","19 Mayıs"]],["Siirt",["Baykan","Eruh","Kurtalan","Merkez","Pervari","Şirvan","Tillo"]],["Sinop",["Ayancık","Boyabat","Dikmen","Durağan","Erfelek","Gerze","Merkez","Saraydüzü","Türkeli"]],["Sivas",["Akıncılar","Altınyayla","Divriği","Doğanşar","Gemerek","Gölova","Gürün","Hafik","İmranlı","Kangal","Koyulhisar","Merkez","Suşehri","Şarkışla","Ulaş","Yıldızeli","Zara"]],["Şanlıurfa",["Akçakale","Birecik","Bozova","Ceylanpınar","Eyyübiye","Halfeti","Haliliye","Harran","Hilvan","Karaköprü","Siverek","Suruç","Viranşehir"]],["Şırnak",["Beytüşşebap","Cizre","Güçlükonak","İdil","Merkez","Silopi","Uludere"]],["Tekirdağ",["Çerkezköy","Çorlu","Ergene","Hayrabolu","Kapaklı","Malkara","Marmaraereğlisi","Muratlı","Saray","Süleymanpaşa","Şarköy"]],["Tokat",["Almus","Artova","Başçiftlik","Erbaa","Merkez","Niksar","Pazar","Reşadiye","Sulusaray","Turhal","Yeşilyurt","Zile"]],["Trabzon",["Akçaabat","Araklı","Arsin","Beşikdüzü","Çarşıbaşı","Çaykara","Dernekpazarı","Düzköy","Hayrat","Köprübaşı","Maçka","Of","Ortahisar","Sürmene","Şalpazarı","Tonya","Vakfıkebir","Yomra"]],["Tunceli",["Çemişgezek","Hozat","Mazgirt","Merkez","Nazımiye","Ovacık","Pertek","Pülümür"]],["Uşak",["Banaz","Eşme","Karahallı","Merkez","Sivaslı","Ulubey"]],["Van",["Bahçesaray","Başkale","Çaldıran","Çatak","Edremit","Erciş","Gevaş","Gürpınar","İpekyolu","Muradiye","Özalp","Saray","Tuşba"]],["Yalova",["Altınova","Armutlu","Çınarcık","Çiftlikköy","Merkez","Termal"]],["Yozgat",["Akdağmadeni","Aydıncık","Boğazlıyan","Çandır","Çayıralan","Çekerek","Kadışehri","Merkez","Saraykent","Sarıkaya","Sorgun","Şefaatli","Yenifakılı","Yerköy"]],["Zonguldak",["Alaplı","Çaycuma","Devrek","Ereğli","Gökçebey","Kilimli","Kozlu","Merkez"]]];
+const ilSel=$('#b-il'),ilceSel=$('#b-ilce');
+ilSel.insertAdjacentHTML('beforeend',ILLER.map(([n])=>`<option>${n}</option>`).join(''));
+ilSel.addEventListener('change',()=>{const r=ILLER.find(([n])=>n===ilSel.value);ilceSel.innerHTML=r?'<option value="">İlçe seçin</option>'+r[1].map(d=>`<option>${d}</option>`).join(''):'<option value="">Önce il seçin</option>';ilceSel.disabled=!r});
+/* date: never before today; picking a date opens the hourly time slots */
+const bd=$('#b-date');bd.min=today();
+const H0=8,H1=24,hh=h=>String(h).padStart(2,'0')+':00';
+let sel={s:null,e:null},picking=false;
+const slotBtn=$('#b-slot'),slotsBox=$('#slots');
+const takenHours=d=>{const t=new Set();bookings.forEach(b=>{if(b.date===d&&b.status!=='İptal'&&b.start!=null)for(let h=b.start;h<b.end;h++)t.add(h)});return t};
+const pastHours=d=>{const t=new Set();if(d===today()){const n=new Date().getHours();for(let h=H0;h<=n;h++)t.add(h)}return t};
+function blocked(d){const t=takenHours(d);pastHours(d).forEach(h=>t.add(h));return t}
+function slotLabel(){return sel.s==null?'':`${hh(sel.s)} – ${hh(sel.e)} · ${sel.e-sel.s} saat`}
+function paintSlots(){const bl=blocked(bd.value);$('#sgrid').innerHTML=Array.from({length:H1-H0},(_,i)=>{const h=H0+i;const inR=sel.s!=null&&h>=sel.s&&h<sel.e;const edge=inR&&(h===sel.s||h===sel.e-1);
+ return `<button type="button" class="sl${inR?' pick':''}${edge?' edge':''}" data-h="${h}"${bl.has(h)?' disabled title="Dolu"':''} aria-pressed="${inR}">${hh(h)} – ${hh(h+1)}</button>`}).join('');
+ const t=$('#b-slot-t');t.textContent=sel.s==null?(bd.value?'Saat aralığı seçin':'Önce tarih seçin'):slotLabel();slotBtn.classList.toggle('empty',sel.s==null)}
+function hint(t,bad){const x=$('#slotHint');x.textContent=t;x.classList.toggle('bad',!!bad)}
+function openSlots(focusChip){if(!bd.value){bd.focus();return}slotsBox.hidden=false;slotBtn.setAttribute('aria-expanded','true');
+ const [y,m,d]=bd.value.split('-');$('#slotDay').textContent=`${d}.${m}.${y} için saat aralığı`;paintSlots();
+ hint(picking?'Şimdi bitiş saatine dokunun.':'Başlangıç saatine, ardından bitiş saatine dokunun.');
+ slotsBox.scrollIntoView({block:'nearest',behavior:'smooth'});if(focusChip)setTimeout(()=>{const f=slotsBox.querySelector('.sl:not(:disabled)');f&&f.focus({preventScroll:true})},250)}
+function closeSlots(){slotsBox.hidden=true;slotBtn.setAttribute('aria-expanded','false')}
+const maxDay=(()=>{const d=new Date();d.setFullYear(d.getFullYear()+2);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+bd.max=maxDay;
+const nt=$('#nt');$('#ntCard').insertAdjacentHTML('afterbegin',GOFX);
+function dateNotice(t,m){$('#ntT').textContent=t;$('#ntM').textContent=m;nt.hidden=false;document.body.style.overflow='hidden';
+ const c=$('#ntCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');setTimeout(()=>$('#ntOk').focus(),60)}
+function closeNotice(){nt.hidden=true;document.body.style.overflow='';bd.value='';sel={s:null,e:null};picking=false;paintSlots();closeSlots();
+ bd.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>bd.focus({preventScroll:true}),350)}
+$('#ntOk').onclick=closeNotice;$('#ntX').onclick=closeNotice;nt.addEventListener('click',e=>{if(e.target===nt)closeNotice()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nt.hidden)closeNotice()});
+let lastChecked='';
+function checkDate(){const v=bd.value;if(!v||v===lastChecked)return;
+ if(+v.slice(0,4)<1900)return; /* year still being typed (the browser reports 0002, 0020, 0202 ...) */
+ lastChecked=v;$('#b-warn').textContent='';
+ if(v<today()){lastChecked='';return dateNotice('Geçmiş bir tarih seçilemez','Randevu yalnızca bugün ve sonrası için alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
+ if(v>maxDay){lastChecked='';const [y,m,d]=maxDay.split('-');return dateNotice('Bu tarih çok ileride','Randevular en fazla 2 yıl sonrası için, yani en geç '+d+'.'+m+'.'+y+' tarihine kadar alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
+ sel={s:null,e:null};picking=false;openSlots()}
+let dateT=0;bd.addEventListener('change',()=>{clearTimeout(dateT);dateT=setTimeout(checkDate,800)});bd.addEventListener('blur',()=>{clearTimeout(dateT);checkDate()});
+bd.addEventListener('input',()=>{if(!bd.value){lastChecked='';sel={s:null,e:null};paintSlots();closeSlots()}});
+slotBtn.addEventListener('click',()=>slotsBox.hidden?openSlots(true):closeSlots());
+$('#sgrid').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b||b.disabled)return;const h=+b.dataset.h;
+ if(!picking){sel={s:h,e:h+1};picking=true;paintSlots();hint(`Başlangıç ${hh(h)}. Şimdi bitiş saatine dokunun (tek saat için Tamam).`);return}
+ let a=Math.min(sel.s,h),z=Math.max(sel.s,h)+1;const bl=blocked(bd.value);
+ for(let k=a;k<z;k++)if(bl.has(k)){hint(`${hh(k)} – ${hh(k+1)} dolu. Lütfen dolu saatleri içermeyen bir aralık seçin.`,1);return}
+ sel={s:a,e:z};picking=false;paintSlots();hint(`Seçiminiz: ${slotLabel()}. Değiştirmek için yeni bir başlangıç saatine dokunun.`)});
+$('#allDay').onclick=()=>{const bl=blocked(bd.value);if([...bl].some(h=>h>=H0&&h<H1)){hint('Bu tarihte dolu ya da geçmiş saatler var; tüm gün seçilemiyor.',1);return}sel={s:H0,e:H1};picking=false;paintSlots();hint(`Seçiminiz: ${slotLabel()}.`)};
+$('#slotClear').onclick=()=>{sel={s:null,e:null};picking=false;paintSlots();hint('Başlangıç saatine, ardından bitiş saatine dokunun.')};
+$('#slotOk').onclick=()=>{if(sel.s==null){hint('Lütfen en az bir saat dilimi seçin.',1);return}picking=false;closeSlots();slotBtn.focus()};
+paintSlots();
+const CA='ABCDEFGHJKLMNPRSTUVYZ23456789',rand4=()=>Array.from({length:4},()=>CA[Math.floor(Math.random()*CA.length)]).join('');
+const newCode=()=>{let c;do{c='RND-'+rand4()}while(bookings.some(b=>b.code===c));return c};
+const newReviewCode=()=>{let c;do{c='ECK-'+rand4()}while(c==='ECK-DEMO'||bookings.some(b=>b.rcode===c||b.code===c));return c};
+$('#bform').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>$('#b-'+id).value.trim();const miss=[];
+if(!v('name'))miss.push('ad soyad');if(v('tel').replace(/\D/g,'').length<10)miss.push('geçerli telefon');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail')))miss.push('geçerli e-posta');if(!v('type'))miss.push('çekim türü');if(!v('il'))miss.push('il');if(!v('ilce'))miss.push('ilçe');if(!v('date'))miss.push('tarih');else if(v('date')<today()||v('date')>maxDay)miss.push('geçerli bir tarih');if(sel.s==null)miss.push('saat aralığı');if(!v('place'))miss.push('mekan adı');if(!v('note'))miss.push('notunuz');if(!$('#b-kvkk').checked)miss.push('onay kutusu');
+if(miss.length){$('#b-warn').textContent='Lütfen kontrol edin: '+miss.join(', ')+'.';return}
+const b={code:newCode(),name:v('name'),tel:v('tel'),mail:v('mail'),type:v('type'),il:v('il'),ilce:v('ilce'),date:v('date'),start:sel.s,end:sel.e,slot:`${hh(sel.s)} – ${hh(sel.e)}`,place:v('place'),note:v('note'),status:'Bekliyor',created:new Date().toISOString()};
+bookings.unshift(b);const saved=S.set('ecki.bookings',bookings);
+const ok=$('#b-ok');ok.hidden=false;ok.className='ok';ok.innerHTML=`<b>Talebiniz alındı, ${esc(b.name.split(' ')[0])}.</b><span>${esc(trDate(b.date))} tarihinde ${esc(b.slot)} saatleri arasındaki ${esc(CATS[b.type])} çekimi (${esc(b.place)}, ${esc(b.ilce)}/${esc(b.il)}) için size dönüş yapacağız. Randevu kodunuz:</span><div class="row"><span class="code">${esc(b.code)}</span><button type="button" class="mini" id="cp">Kodu kopyala</button></div><span class="note" style="margin:0">Bu kod randevunuzu takip etmek içindir. Etkinliğinizden sonra yorum yazabilmeniz için size ayrıca ECK ile başlayan özel bir yorum kodu verilecek.${saved?'':' (Tarayıcı depolaması kapalı olduğu için talep bu cihazda saklanamadı.)'}</span>`;
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(b.code);$('#cp').textContent='Kopyalandı'}catch(err){$('#cp').textContent='Kopyalanamadı'}};
+['name','tel','mail','place','note','date'].forEach(id=>$('#b-'+id).value='');lastChecked='';$('#b-type').value='';ilSel.value='';ilSel.dispatchEvent(new Event('change'));sel={s:null,e:null};picking=false;paintSlots();closeSlots();$('#b-kvkk').checked=false;$('#b-warn').textContent='';
+ok.scrollIntoView({block:'nearest'});refreshPanel()});
+
+/* reviews */
+let stars=0;
+$('#rate').insertAdjacentHTML('beforeend',[1,2,3,4,5].map(n=>`<input type="radio" name="rt" id="rt${n}" value="${n}"><label for="rt${n}" aria-label="${n} yıldız">★</label>`).join(''));
+const lightStars=n=>$$('#rate label').forEach((l,i)=>l.classList.toggle('lit',i<n));
+$('#rate').addEventListener('change',e=>{stars=+e.target.value;lightStars(stars)});
+$$('#rate label').forEach((l,i)=>{l.onmouseenter=()=>lightStars(i+1);l.onmouseleave=()=>lightStars(stars)});
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function renderReviews(){const pub=reviews.filter(x=>x.ok);const avg=pub.length?pub.reduce((a,x)=>a+x.stars,0)/pub.length:0;
+$('#avg').textContent=pub.length?avg.toFixed(1).replace('.',','):'–';$('#avgStars').textContent=starStr(Math.round(avg));$('#cnt').textContent=pub.length?`${pub.length} doğrulanmış yorum`:'Henüz yorum yok';
+$('#rlist').innerHTML=pub.length?pub.map(x=>`<article class="rev"><header><span><span class="who">${esc(x.name)}</span> <span class="meta">· ${esc(CATS[x.type]||'')} çekimi</span></span><span class="stars" aria-label="${x.stars} yıldız">${starStr(x.stars)}</span></header><p>${esc(x.text)}</p><p class="meta" style="margin-top:10px">${esc(trDate(x.date))} · Doğrulanmış müşteri</p></article>`).join(''):`<div class="empty" style="text-align:left"><b style="color:var(--ink);font-size:18px">İlk yorumlar çekimlerden sonra burada</b><p style="margin-top:8px">Çekimi tamamlanan müşteriler, randevu kodlarıyla puan ve yorum bırakabilir. Yorumlar onaylandıktan sonra yayınlanır.</p></div>`}
+/* review code gate: writing a review needs the code given after the event */
+const GK='ecki.revcode';const ss=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let rv=(()=>{try{return JSON.parse(sessionStorage.getItem(GK))}catch(e){return null}})();
+let tries=0,lockUntil=0,lockTimer=0;
+const cg=$('#cg'),cgCard=$('#cgCard'),boxes=$$('.cbox');
+cgCard.insertAdjacentHTML('afterbegin',GOFX);
+const GI={bad:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="3"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/><path d="M20.5 27l7 7M27.5 27l-7 7" stroke-width="2.2"/></svg>',
+ clock:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="14"/><path d="M24 17v8l5.5 3.5"/><path d="M19 6h10" opacity=".6"/></svg>',
+ ok:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40s-13-7.6-13-17.4A7 7 0 0 1 24 18.4a7 7 0 0 1 13 4.2C37 32.4 24 40 24 40z"/></svg>'};
+const shake=()=>{cgCard.classList.remove('shake');void cgCard.offsetWidth;cgCard.classList.add('shake')};
+function gview(v,o={}){$$('.cg-view').forEach(x=>x.hidden=x.dataset.v!==v);cgCard.classList.toggle('err',v==='bad'&&!o.soft);
+ if(v==='bad'){$('#bIco').innerHTML=GI[o.icon||'bad'];$('#bIco').classList.toggle('bad',!o.soft);$('#bT').textContent=o.t;$('#bM').textContent=o.m||'';
+  $('#tries').innerHTML=o.showTries?Array.from({length:5},(_,i)=>`<i class="${i<tries?'u':''}"></i>`).join(''):'';$('#retry').disabled=!!o.lock;if(!o.soft)shake();setTimeout(()=>{if(!o.lock)$('#retry').focus()},60)}}
+function openGate(){cg.hidden=false;document.body.style.overflow='hidden';if(Date.now()<lockUntil)return showLock();gview('ask');boxes.forEach(x=>x.value='');setTimeout(()=>boxes[0].focus(),80)}
+function closeGate(){cg.hidden=true;document.body.style.overflow='';clearInterval(lockTimer)}
+function showLock(){gview('bad',{icon:'clock',t:'Çok fazla deneme',lock:1});const upd=()=>{const sec=Math.ceil((lockUntil-Date.now())/1000);
+ if(sec<=0){clearInterval(lockTimer);tries=0;$('#retry').disabled=false;$('#bM').textContent='Şimdi yeniden deneyebilirsiniz.';$('#retry').focus();return}
+ $('#bM').textContent=`Güvenliğiniz için kod girişi kısa bir süre durduruldu. ${sec} saniye sonra yeniden deneyebilirsiniz.`};upd();clearInterval(lockTimer);lockTimer=setInterval(upd,1000)}
+function verify(){const c=boxes.map(x=>x.value).join('');if(c.length<4){shake();(boxes.find(x=>!x.value)||boxes[0]).focus();return}
+ const code='ECK-'+c;
+ if(code==='ECK-DEMO')return pass({code,type:'dugun',name:'',demo:true});
+ if(bookings.some(x=>x.code==='RND-'+c))return gview('bad',{icon:'clock',soft:1,t:'Bu sizin randevu kodunuz',m:'Yorum yazmak için randevu kodu değil, etkinliğinizin ardından size verilen ECK ile başlayan yorum kodu gerekir.'});
+ const bk=bookings.find(x=>x.rcode===code);
+ if(!bk){tries++;if(tries>=5){lockUntil=Date.now()+60000;return showLock()}
+  return gview('bad',{t:'Kod doğrulanamadı',m:`“${code}” kodu kayıtlarımızda bulunamadı. Etkinliğinizin ardından size iletilen kodu harflerine dikkat ederek yeniden girin.`,showTries:1})}
+ if(bk.status!=='Tamamlandı')return gview('bad',{icon:'clock',soft:1,t:'Biraz erken geldiniz',m:'Bu koda ait çekim henüz tamamlanmadı. Etkinliğinizden sonra aynı kodla yorumunuzu paylaşabilirsiniz.'});
+ if(reviews.some(x=>x.code===code))return gview('bad',{icon:'ok',soft:1,t:'Yorumunuz bize ulaştı',m:'Bu kodla daha önce yorum yapılmış. Paylaştığınız güzel sözler için teşekkür ederiz.'});
+ pass({code,type:bk.type,name:bk.name})}
+function pass(r){rv=r;ss(GK,r);tries=0;gview('ok');$('#okM').textContent=`${CATS[r.type]||''} çekiminiz için yorum sayfanız açılıyor.`;
+ setTimeout(()=>{closeGate();showForm();document.getElementById('yorumlar').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#r-name').focus({preventScroll:true}),600)},1300)}
+function showForm(){const on=!!rv;$('#rgate').hidden=on;$('#rform').hidden=!on;
+ if(on){$('#rwho').innerHTML=`<span>✓ <b>${esc(rv.code)}</b> · ${esc(CATS[rv.type]||'')} çekimi</span><button type="button" class="mini" id="rOut">Farklı kod</button>`;
+  if(rv.name&&!$('#r-name').value)$('#r-name').value=rv.name;$('#rOut').onclick=()=>{rv=null;ss(GK,null);showForm()}}}
+boxes.forEach((x,i)=>{
+ x.addEventListener('input',()=>{x.value=x.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-1);if(x.value&&i<3)boxes[i+1].focus()});
+ x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&i>0){boxes[i-1].value='';boxes[i-1].focus();e.preventDefault()}
+  if(e.key==='Enter'){e.preventDefault();verify()}if(e.key==='ArrowLeft'&&i>0)boxes[i-1].focus();if(e.key==='ArrowRight'&&i<3)boxes[i+1].focus()});
+ x.addEventListener('paste',e=>{e.preventDefault();const t=((e.clipboardData||window.clipboardData).getData('text')||'').toUpperCase().replace(/^\s*ECK\s*-?\s*/,'').replace(/[^A-Z0-9]/g,'').slice(0,4);
+  [...t].forEach((ch,k)=>{if(boxes[k])boxes[k].value=ch});boxes[Math.min(t.length,3)].focus()})});
+$('#cgGo').onclick=verify;$('#retry').onclick=()=>{gview('ask');boxes.forEach(x=>x.value='');boxes[0].focus()};
+$('#cgX').onclick=closeGate;cg.addEventListener('click',e=>{if(e.target===cg)closeGate()});
+$$('.cg-c').forEach(a=>a.addEventListener('click',closeGate));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cg.hidden)closeGate()});
+$('#openGate').onclick=openGate;
+$('#rform').addEventListener('submit',e=>{e.preventDefault();if(!rv)return openGate();
+ const code=rv.code,name=$('#r-name').value.trim(),text=$('#r-text').value.trim();const m=$('#r-msg');const say=(t,bad)=>{m.className='msg'+(bad?' bad':'');m.textContent=t};
+ if(!rv.demo&&reviews.some(x=>x.code===code))return say('Bu kodla zaten yorum yapılmış.',1);
+ if(!name||!stars||text.length<10)return say('Lütfen adınızı, puanınızı ve en az 10 karakterlik yorumunuzu yazın.',1);
+ reviews.unshift({code,name,stars,text,type:rv.type,date:today(),ok:false});S.set('ecki.reviews',reviews);
+ $('#r-name').value='';$('#r-text').value='';stars=0;lightStars(0);say('Teşekkürler! Yorumunuz onaylandıktan sonra yayınlanacak.');refreshPanel();
+ if(!rv.demo){rv=null;ss(GK,null);setTimeout(showForm,3500)}});
+showForm();
+
+/* admin panel */
+let unlocked=false,tab='b';
+const panel=$('#panel');
+function route(){const on=location.hash==='#panel';panel.classList.toggle('open',on);document.body.style.overflow=on?'hidden':'';if(on){$('#gate').hidden=unlocked;$('#pbody').hidden=!unlocked;if(unlocked)refreshPanel();else $('#pin').focus()}}
+addEventListener('hashchange',route);
+$('#gate').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value==='1234'){unlocked=true;$('#pin').value='';$('#pinmsg').textContent='';route()}else $('#pinmsg').textContent='Şifre hatalı.'});
+function refreshPanel(){if(!unlocked)return;
+const c=s=>bookings.filter(b=>b.status===s).length;
+$('#stats').innerHTML=[[c('Bekliyor'),'Bekleyen randevu'],[c('Onaylandı'),'Onaylı randevu'],[c('Tamamlandı'),'Tamamlanan çekim'],[reviews.filter(r=>!r.ok).length,'Onay bekleyen yorum']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+$$('#ptabs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+const v=$('#pview');
+if(tab==='b'){v.innerHTML=bookings.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Randevu kodu</th><th>Yorum kodu</th><th>Müşteri</th><th>Telefon</th><th>Çekim</th><th>Tarih</th><th>Mekan</th><th>Durum</th><th></th></tr></thead><tbody>${bookings.map((b,i)=>`<tr><td data-l="Randevu kodu" class="nw">${esc(b.code)}</td><td data-l="Yorum kodu" class="nw">${b.rcode?`<b style="color:#f3cd5c">${esc(b.rcode)}</b>`:`<span style="color:var(--mute)">Çekim tamamlanınca</span>`}</td><td data-l="Müşteri">${esc(b.name)}${b.note?`<br><span class="meta" style="font-size:13px;color:var(--mute)">${esc(b.note)}</span>`:''}</td><td data-l="Telefon" class="nw">${esc(b.tel)}</td><td data-l="Çekim">${esc(CATS[b.type])}</td><td data-l="Tarih" class="nw">${esc(trDate(b.date))} · ${esc(b.slot)}</td><td data-l="Mekan">${esc(b.place)||'–'}${b.il?`<br><span style="font-size:13px;color:var(--mute)">${esc(b.ilce)} / ${esc(b.il)}</span>`:''}</td><td data-l="Durum"><select data-i="${i}" aria-label="Durum" style="color:${STC[b.status]}">${ST.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select></td><td data-l=""><button class="mini" data-del="${i}">Sil</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Henüz randevu talebi yok. Sitedeki formdan bir talep gönderdiğinizde burada görünür.</div>'}
+else if(tab==='r'){v.innerHTML=reviews.length?`<div class="list">${reviews.map((r,i)=>`<article class="rev"><header><span><span class="who">${esc(r.name)}</span> <span class="meta">· ${esc(r.code)} · ${esc(CATS[r.type]||'')}</span></span><span class="badge" style="color:${r.ok?'#7fc8a9':'#f3cd5c'}">${r.ok?'Yayında':'Onay bekliyor'}</span></header><div class="stars">${starStr(r.stars)}</div><p style="margin:8px 0 14px">${esc(r.text)}</p><div class="row">${r.ok?`<button class="mini" data-hide="${i}">Yayından kaldır</button>`:`<button class="btn" style="min-height:44px" data-ok="${i}">Onayla ve yayınla</button>`}<button class="mini" data-rdel="${i}">Sil</button></div></article>`).join('')}</div>`:'<div class="empty">Henüz yorum yok. Bir randevuyu "Tamamlandı" yaptığınızda müşteriye özel yorum kodu oluşur; müşteri bu kodla yorum yazabilir.</div>'}
+else{v.innerHTML=`<form class="up" id="upf"><label>Fotoğraflar<input type="file" id="upfile" accept="image/jpeg,image/png,image/webp" multiple></label><label>Kategori<select id="upcat">${Object.entries(CATS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><label>Başlık<input id="uptitle" placeholder="Örn. Kır düğünü, Urla"></label><button class="btn" type="submit">Arşive ekle</button><p class="warn" id="upmsg" style="grid-column:1/-1;margin:0"></p></form>${photos.length?`<div class="thumbs">${photos.map((p,i)=>`<figure><img src="${esc(p.src)}" alt="${esc(p.title)}"><button class="mini" data-pdel="${i}">Sil</button><figcaption>${esc(CATS[p.cat])} · ${esc(p.title)}</figcaption></figure>`).join('')}</div>`:'<div class="empty">Henüz yüklenmiş fotoğraf yok. Yüklediğiniz fotoğraflar arşivde örnek çizimlerin önünde görünür.</div>'}`}}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tab=b.dataset.t;refreshPanel()});
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',.78))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+$('#pview').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s)return;const bk=bookings[+s.dataset.i];bk.status=s.value;if(s.value==='Tamamlandı'&&!bk.rcode)bk.rcode=newReviewCode();S.set('ecki.bookings',bookings);refreshPanel()});
+$('#pview').addEventListener('click',e=>{const t=e.target,d=t.dataset;
+if(d.del!==undefined){bookings.splice(+d.del,1);S.set('ecki.bookings',bookings)}
+else if(d.ok!==undefined){reviews[+d.ok].ok=true;S.set('ecki.reviews',reviews)}
+else if(d.hide!==undefined){reviews[+d.hide].ok=false;S.set('ecki.reviews',reviews)}
+else if(d.rdel!==undefined){reviews.splice(+d.rdel,1);S.set('ecki.reviews',reviews)}
+else if(d.pdel!==undefined){photos.splice(+d.pdel,1);S.set('ecki.photos',photos);renderGrid()}
+else return;refreshPanel();renderReviews()});
+$('#pview').addEventListener('submit',async e=>{e.preventDefault();const files=[...$('#upfile').files],msg=$('#upmsg');if(!files.length){msg.textContent='Önce fotoğraf seçin.';return}
+msg.textContent='Fotoğraflar hazırlanıyor...';const cat=$('#upcat').value,title=$('#uptitle').value.trim()||CATS[cat]+' çekimi';let n=0;
+for(const f of files){try{const src=await shrink(f);photos.unshift({cat,title,src});if(!S.set('ecki.photos',photos)){photos.shift();msg.textContent='Tarayıcı depolama alanı doldu. Taslakta az sayıda fotoğraf saklanabilir.';break}n++}catch(err){}}
+renderGrid();refreshPanel();if(n)$('#upmsg').textContent=`${n} fotoğraf arşive eklendi.`});
+
+/* light dust over the hero */
+{const cv=$('#dust'),cx=cv.getContext('2d'),hero=$('#anasayfa');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,P=[],run=false,raf=0,t0=performance.now();
+const COLS=[[255,214,120],[255,240,200],[200,160,255]];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*d|0;cv.height=H*d|0;cx.setTransform(d,0,0,d,0,0);const n=W<768?16:42;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*(W<768?10:16),v:6+Math.random()*16,dx:(Math.random()-.5)*8,ph:Math.random()*6.28,c:COLS[Math.random()<.18?2:Math.random()<.5?1:0]}))};
+const frame=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+for(const p of P){p.y-=p.v*dt;p.x+=p.dx*dt;p.ph+=dt*.8;if(p.y<-30){p.y=H+20;p.x=Math.random()*W}
+const a=(.18+.16*Math.sin(p.ph))*(p.x>W*.45?1:.55),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+g.addColorStop(0,`rgba(${p.c},${a})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+if(run)raf=requestAnimationFrame(frame)};
+const start=()=>{if(run||still)return;run=true;t0=performance.now();raf=requestAnimationFrame(frame)};
+const stop=()=>{run=false;cancelAnimationFrame(raf)};
+size();frame(t0);
+const dustRO=new ResizeObserver(()=>{size();if(!run)frame(performance.now())});dustRO.observe(cv);
+const dustIO=new IntersectionObserver(es=>es[0].isIntersecting&&!document.hidden?start():stop());dustIO.observe(hero);
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());}
+
+/* quiet section entrances */
+$$('.band .head,.about>*,.card,.tile,.rez .wrap>*,.rv>*,.ct>*').forEach(el=>el.classList.add('rv-in'));
+
+/* logo copies */
+$$('.logo.slot').forEach(el=>{el.innerHTML=$('#top .mark').outerHTML;const m=el.querySelector('.mark');m.removeAttribute('role');m.setAttribute('aria-hidden','true')});
+
+/* running light: every comet (menu button, logo and its copies) reads one clock, so they always move together */
+{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,P=2800,D=2000,t0=performance.now();
+ const tick=now=>{const t=now-t0-D;const els=document.querySelectorAll('.cm');
+  if(t>=0){const ph=(t%P)/P;for(const el of els){el.setAttribute('stroke-dashoffset',(100-ph*100+(+el.dataset.o||0)).toFixed(2))}
+   document.querySelectorAll('.comet:not(.on)').forEach(g=>g.classList.add('on'))}
+  requestAnimationFrame(tick)};
+ if(!still)requestAnimationFrame(tick);}
+
+/* nav */
+const top=$('#top');
+$('#burger').onclick=()=>{const o=top.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))top.classList.remove('open')});
+document.addEventListener('click',e=>{if(top.classList.contains('open')&&!e.target.closest('.top')){top.classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('open')){top.classList.remove('open');$('#burger').setAttribute('aria-expanded','false');$('#burger').focus()}});
+const links=$$('.nav>a');
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['anasayfa','arsiv','yorumlar','iletisim'].forEach(id=>navObs.observe(document.getElementById(id)));
+
+renderChips();renderGrid();renderReviews();route();
+}
+</script>
+</body>
+</html>
