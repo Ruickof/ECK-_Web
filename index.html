@@ -881,9 +881,18 @@ $$('.band .head,.about>*,.card,.tile,.rez .wrap>*,.rv>*,.ct>*').forEach(el=>el.c
 $$('.logo.slot').forEach(el=>{el.innerHTML=$('#top .mark').outerHTML;const m=el.querySelector('.mark');m.removeAttribute('role');m.setAttribute('aria-hidden','true')});
 
 /* running light: every comet (menu button, logo and its copies) reads one clock, so they always move together */
+/* Each side of every frame takes a quarter of the lap, so a square button and a wide logo turn their corners at the same moment. */
 {const still=matchMedia('(prefers-reduced-motion: reduce)').matches,P=2800,D=2000,t0=performance.now();
- const tick=now=>{const t=now-t0-D;const els=document.querySelectorAll('.cm');
-  if(t>=0){const ph=(t%P)/P;for(const el of els){el.setAttribute('stroke-dashoffset',(100-ph*100+(+el.dataset.o||0)).toFixed(2))}
+ let dims=new WeakMap();addEventListener('resize',()=>{dims=new WeakMap()});
+ /* a rect path starts at the end of the top-left corner: straight top, corner, straight right, corner ... */
+ const sides=el=>{let s=dims.get(el);if(s)return s;let w=0,h=0,r=0;try{const b=el.getBBox();w=b.width;h=b.height;r=Math.min(el.rx.baseVal.value||0,w/2,h/2)}catch(e){}
+  if(!w||!h)return null;const arc=Math.PI/2*r,tw=w-2*r,th=h-2*r,per=2*(tw+th)+4*arc,k=100/per;s={tw:tw*k,th:th*k,arc:arc*k};dims.set(el,s);return s};
+ const headAt=(ph,s)=>{const q=ph*4,side=Math.floor(q),f=q-side,str=[s.tw,s.th,s.tw,s.th];let d=0;for(let i=0;i<side;i++)d+=str[i]+s.arc;
+  /* the quarter starts half a corner early so the head sweeps each corner across the side change */
+  return ((d+f*(str[side]+s.arc)-s.arc/2)%100+100)%100};
+ const tick=now=>{const t=now-t0-D;
+  if(t>=0){const ph=(t%P)/P;for(const el of document.querySelectorAll('.cm')){const s=sides(el);const head=s?headAt(ph,s):ph*100;
+    el.setAttribute('stroke-dashoffset',(100-head+(+el.dataset.o||0)).toFixed(2))}
    document.querySelectorAll('.comet:not(.on)').forEach(g=>g.classList.add('on'))}
   requestAnimationFrame(tick)};
  if(!still)requestAnimationFrame(tick);}
