@@ -4,6 +4,6 @@
 // "anon public" anahtarı herkese açık olacak şekilde tasarlanmıştır, buraya yazmak güvenlidir.
 // "service_role" anahtarını ASLA buraya yazmayın.
 window.ECKI_CONFIG = {
-  supabaseUrl: '',      // örnek: https://abcdefghijkl.supabase.co
-  supabaseAnonKey: ''   // örnek: eyJhbGciOi... (anon public)
+  supabaseUrl: 'https://ditacjrtmndpzbvqyojr.supabase.co',
+  supabaseAnonKey: 'sb_publishable_MzXvgerlQ6IwXsdfZ-1JzQ_Djs9PkGf'   // publishable (herkese açık) anahtar
 };
