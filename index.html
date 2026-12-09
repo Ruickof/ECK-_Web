@@ -689,6 +689,7 @@ const STC={'Bekliyor':'#f3cd5c','Onaylandı':'#7fc8a9','Tamamlandı':'#9db8ff','
 const S={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 /* Supabase when config.js has a URL and key; otherwise everything stays in this browser (demo mode). */
 const CFG=window.ECKI_CONFIG||{},REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+const AUTH_HASH=location.hash; /* read before the Supabase client clears the e-mail link's #access_token */
 let sb=null,me=null,isAdmin=false;const takenCache=new Map();
 let bookings=REMOTE?[]:S.get('ecki.bookings',[]),reviews=REMOTE?[]:S.get('ecki.reviews',[]),photos=REMOTE?[]:S.get('ecki.photos',[]);
 const rng=seed=>{let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -1042,6 +1043,10 @@ async function initRemote(){sb=window.supabase.createClient(CFG.supabaseUrl,CFG.
  sb.auth.onAuthStateChange((_ev,session)=>{me=session?session.user:null;updateNavAcct();if(me)prefillBooking();else if(isAdmin){isAdmin=false;unlocked=false;route()}});
  const {data}=await sb.auth.getSession();me=data.session?data.session.user:null;updateNavAcct();
  if(me){prefillBooking();const {data:adm}=await sb.rpc('is_admin');isAdmin=!!adm}
+ /* arriving from the confirmation e-mail */
+ if(/access_token=|type=signup/.test(AUTH_HASH)&&me){openAcct();const m=$('#acMsg');m.textContent='E-postanız doğrulandı, hoş geldiniz!';m.classList.remove('bad')}
+ else if(/error_code=|error=/.test(AUTH_HASH)){openAcct();acShow('login',/otp_expired/.test(AUTH_HASH)?'Doğrulama bağlantısının süresi dolmuş. Giriş yapmayı deneyin; olmazsa yeniden üye olun.':'Doğrulama bağlantısı geçersiz. Lütfen giriş yapmayı deneyin.',1)}
+ if(/access_token=|error_code=|error=/.test(AUTH_HASH))history.replaceState(null,'',location.pathname+location.search);
  await loadPublic();route()}
 if(REMOTE){$('#gateLocal').hidden=true;$('#gateRemote').hidden=false;$('#demoNote').hidden=true;$('#pnote').textContent='Veriler Supabase veritabanında saklanıyor.';
  loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js').then(initRemote).catch(err=>{console.warn('Supabase bağlantısı kurulamadı',err)})}
