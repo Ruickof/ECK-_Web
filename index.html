@@ -317,6 +317,24 @@ select:disabled{opacity:.55}
 @media(prefers-reduced-motion:reduce){.cg-card,.cg-card.shake{animation:none}}
 @media(max-width:420px){.cg .cbox{width:44px;height:56px}.cpre{font-size:19px}.cg-card{padding:40px 18px 24px}}
 
+.gate-f{display:grid;gap:14px}
+.acct-card{width:min(480px,100%)}
+.ac-view[hidden]{display:none}
+.ac-view>p{margin-top:8px}
+.ac-form{display:grid;gap:12px;text-align:left;margin-top:6px}
+.ac-form>p{text-align:center}
+.ac-form label{color:#ece2cf}
+.ac-form small{text-align:center;margin-top:4px}
+.ac-msg{margin-top:12px;font:400 15.5px/1.45 Calibri,Carlito,sans-serif;color:#cdeedd}
+.ac-msg.bad{color:#f3b0c0}
+.ac-msg:empty{display:none}
+.me-list{display:grid;gap:10px;margin-top:16px;text-align:left}
+.me-item{border:1px solid #3a2a4a;background:#15101a;padding:12px 14px;display:grid;gap:4px;font:400 15.5px/1.4 Calibri,Carlito,sans-serif;color:#ece2cf}
+.me-item header{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.me-item b{color:#f3cd5c;letter-spacing:.04em}
+.me-item .rc{margin-top:4px;padding:6px 10px;border:1px dashed #c8961e;color:#f6d77a}
+.me-empty{border:1px dashed #3a2a4a;padding:16px;color:#cfc6b2;font:400 15.5px Calibri,Carlito,sans-serif}
+
 /* contact + footer */
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:34px}
 .ct a,.ct div{position:relative;display:grid;gap:4px;padding:22px;border:1.5px solid #4b2a85;text-decoration:none;background:radial-gradient(circle at 50% 0%,rgba(123,63,228,.18),var(--card) 70%);transition:border-color .2s,transform .25s}
@@ -391,6 +409,7 @@ html{scroll-padding-top:80px}
 }
 @media(max-width:400px){.mark{height:48px}.cta{padding:0 10px}}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -422,6 +441,7 @@ html{scroll-padding-top:80px}
       <a href="#arsiv">Arşiv</a>
       <a href="#yorumlar">Yorumlar</a>
       <a href="#iletisim">İletişim</a>
+      <a href="#hesap" id="navAcct">Giriş Yap / Üye Ol</a>
     </nav>
     <a class="logo" href="#anasayfa" aria-label="ECKİ Fotoğraf anasayfa"><svg class="mark" viewBox="0 0 230 88" role="img" aria-label="EcKi Fotoğraf">
  <rect class="lg-bg" x="4" y="4" width="222" height="80" rx="4"/>
@@ -559,6 +579,37 @@ html{scroll-padding-top:80px}
   <figure><div class="pic" id="lbpic"></div><figcaption id="lbcap"></figcaption></figure>
 </div>
 
+<div class="cg" id="acct" role="dialog" aria-modal="true" aria-labelledby="acT" hidden>
+  <div class="cg-card acct-card" id="acCard">
+    <button class="cg-x" id="acX" type="button" aria-label="Kapat">×</button>
+    <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="7.5"/><path d="M10 40c1.5-8 7.2-12.5 14-12.5S36.5 32 38 40"/></svg></span>
+    <h3 id="acT">Giriş Yap</h3>
+    <div class="ac-view" data-v="off" hidden><p>Üyelik sistemi site Supabase veritabanına bağlandığında açılır. Bu önizleme sunucusuz deneme modunda çalışıyor.</p></div>
+    <form class="ac-view ac-form" data-v="login" novalidate>
+      <p>Randevularınızı ve yorum kodunuzu görmek için giriş yapın.</p>
+      <label>E-posta<input id="lMail" type="email" autocomplete="username"></label>
+      <label>Şifre<input id="lPass" type="password" autocomplete="current-password"></label>
+      <button class="btn lux" type="submit">Giriş Yap</button>
+      <small>Hesabınız yok mu? <a href="#" data-go="signup">Üye olun</a></small>
+    </form>
+    <form class="ac-view ac-form" data-v="signup" novalidate hidden>
+      <p>Üye olmak isteğe bağlıdır; üyeler randevularını ve yorum kodlarını tek yerden görür.</p>
+      <label>Ad soyad<input id="sName" autocomplete="name"></label>
+      <label>Telefon<input id="sTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+      <label>E-posta<input id="sMail" type="email" autocomplete="email"></label>
+      <label>Şifre<input id="sPass" type="password" autocomplete="new-password" placeholder="En az 6 karakter"></label>
+      <button class="btn lux" type="submit">Üye Ol</button>
+      <small>Zaten üye misiniz? <a href="#" data-go="login">Giriş yapın</a></small>
+    </form>
+    <div class="ac-view" data-v="me" hidden>
+      <p id="meHi"></p>
+      <div class="me-list" id="meList"></div>
+      <div class="cg-row"><a class="btn lux" href="#randevu" id="meNew">Yeni Randevu</a><button class="btn ghost" type="button" id="meOut">Çıkış Yap</button></div>
+    </div>
+    <p class="ac-msg" id="acMsg" aria-live="polite"></p>
+  </div>
+</div>
+
 <div class="cg" id="nt" role="alertdialog" aria-modal="true" aria-labelledby="ntT" aria-describedby="ntM" hidden>
   <div class="cg-card err" id="ntCard">
     <button class="cg-x" id="ntX" type="button" aria-label="Kapat">×</button>
@@ -584,7 +635,7 @@ html{scroll-padding-top:80px}
         <input class="cbox" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kodun 4. karakteri">
       </div>
       <button class="btn lux" type="button" id="cgGo">Kodu Doğrula</button>
-      <small>Kodunuz yok mu? <a href="#iletisim" class="cg-c">Bize ulaşın</a> · Taslak deneme kodu: ECK-DEMO</small>
+      <small>Kodunuz yok mu? <a href="#iletisim" class="cg-c">Bize ulaşın</a> <span id="demoNote">· Taslak deneme kodu: ECK-DEMO</span></small>
     </div>
     <div class="cg-view" data-v="bad" hidden>
       <span class="ico bad" id="bIco"></span>
@@ -605,9 +656,11 @@ html{scroll-padding-top:80px}
   <div class="ptop"><a class="logo slot" href="#anasayfa" aria-label="Siteye dön"></a><a class="mini" href="#anasayfa" style="display:inline-grid;place-items:center;text-decoration:none">Siteye dön</a></div>
   <form class="gate" id="gate">
     <h2 style="font-size:32px">Panele giriş</h2>
-    <label>Şifre<input id="pin" type="password" autocomplete="current-password"></label>
+    <div id="gateLocal" class="gate-f"><label>Şifre<input id="pin" type="password" autocomplete="current-password"></label>
+    <p class="note">Taslak şifresi: 1234. Sunucu bağlandığında yönetici hesabıyla giriş yapılır.</p></div>
+    <div id="gateRemote" class="gate-f" hidden><label>E-posta<input id="aMail" type="email" autocomplete="username"></label><label>Şifre<input id="aPass" type="password" autocomplete="current-password"></label>
+    <p class="note">Yönetici hesabınızla giriş yapın.</p></div>
     <button class="btn" type="submit">Giriş</button>
-    <p class="note">Taslak şifresi: 1234. Yayına alırken gerçek kullanıcı girişi eklenecek.</p>
     <p id="pinmsg" class="warn"></p>
   </form>
   <div class="band" id="pbody" hidden style="padding-top:28px">
@@ -619,7 +672,8 @@ html{scroll-padding-top:80px}
         <button class="chip" data-t="p" aria-pressed="false">Arşiv fotoğrafları</button>
       </div>
       <div id="pview"></div>
-      <p class="note">Taslakta veriler yalnızca bu tarayıcıda saklanır. Yayına alırken bir sunucu ve veritabanına bağlanacak.</p>
+      <p class="warn" id="pmsg" aria-live="polite"></p>
+      <p class="note" id="pnote">Deneme modu: veriler yalnızca bu tarayıcıda saklanır. Supabase bağlandığında ortak veritabanı kullanılır.</p>
     </div>
   </div>
 </div>
@@ -633,7 +687,10 @@ const CATS={dugun:'Düğün',nisan:'Nişan',kina:'Kına',ozel:'Özel Gün',etkin
 const ST=['Bekliyor','Onaylandı','Tamamlandı','İptal'];
 const STC={'Bekliyor':'#f3cd5c','Onaylandı':'#7fc8a9','Tamamlandı':'#9db8ff','İptal':'#d9534f'};
 const S={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-let bookings=S.get('ecki.bookings',[]),reviews=S.get('ecki.reviews',[]),photos=S.get('ecki.photos',[]);
+/* Supabase when config.js has a URL and key; otherwise everything stays in this browser (demo mode). */
+const CFG=window.ECKI_CONFIG||{},REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+let sb=null,me=null,isAdmin=false;const takenCache=new Map();
+let bookings=REMOTE?[]:S.get('ecki.bookings',[]),reviews=REMOTE?[]:S.get('ecki.reviews',[]),photos=REMOTE?[]:S.get('ecki.photos',[]);
 const rng=seed=>{let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const trDate=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${d}.${m}.${y}`};
@@ -700,7 +757,7 @@ const sortedPick=()=>[...picked].sort((x,y)=>x-y);
 function gapHours(){const a=sortedPick();if(a.length<2)return [];const g=[];for(let h=a[0];h<a[a.length-1];h++)if(!picked.has(h))g.push(h);return g}
 function syncSel(){const a=sortedPick();sel=a.length&&!gapHours().length?{s:a[0],e:a[a.length-1]+1}:{s:null, e:null}}
 const slotBtn=$('#b-slot'),slotsBox=$('#slots');
-const takenHours=d=>{const t=new Set();bookings.forEach(b=>{if(b.date===d&&b.status!=='İptal'&&b.start!=null)for(let h=b.start;h<b.end;h++)t.add(h)});return t};
+const takenHours=d=>{if(REMOTE)return new Set(takenCache.get(d)||[]);const t=new Set();bookings.forEach(b=>{if(b.date===d&&b.status!=='İptal'&&b.start!=null)for(let h=b.start;h<b.end;h++)t.add(h)});return t};
 const pastHours=d=>{const t=new Set();if(d===today()){const n=new Date().getHours();for(let h=H0;h<=n;h++)t.add(h)}return t};
 function blocked(d){const t=takenHours(d);pastHours(d).forEach(h=>t.add(h));return t}
 function slotLabel(){return sel.s==null?'':`${hh(sel.s)} – ${hh(sel.e)} · ${sel.e-sel.s} saat`}
@@ -728,7 +785,7 @@ function checkDate(){const v=bd.value;if(!v||v===lastChecked)return;
  lastChecked=v;$('#b-warn').textContent='';
  if(v<today()){lastChecked='';return dateNotice('Geçmiş bir tarih seçilemez','Randevu yalnızca bugün ve sonrası için alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
  if(v>maxDay){lastChecked='';const [y,m,d]=maxDay.split('-');return dateNotice('Bu tarih çok ileride','Randevular en fazla 2 yıl sonrası için, yani en geç '+d+'.'+m+'.'+y+' tarihine kadar alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
- resetPick();openSlots()}
+ resetPick();if(REMOTE){fetchTaken(v).then(()=>{if(bd.value===v)openSlots()})}else openSlots()}
 let dateT=0;bd.addEventListener('change',()=>{clearTimeout(dateT);dateT=setTimeout(checkDate,800)});bd.addEventListener('blur',()=>{clearTimeout(dateT);checkDate()});
 bd.addEventListener('input',()=>{if(!bd.value){lastChecked='';resetPick();paintSlots();closeSlots()}});
 slotBtn.addEventListener('click',()=>slotsBox.hidden?openSlots(true):closeSlots());
@@ -748,12 +805,17 @@ paintSlots();
 const CA='ABCDEFGHJKLMNPRSTUVYZ23456789',rand4=()=>Array.from({length:4},()=>CA[Math.floor(Math.random()*CA.length)]).join('');
 const newCode=()=>{let c;do{c='RND-'+rand4()}while(bookings.some(b=>b.code===c));return c};
 const newReviewCode=()=>{let c;do{c='ECK-'+rand4()}while(c==='ECK-DEMO'||bookings.some(b=>b.rcode===c||b.code===c));return c};
-$('#bform').addEventListener('submit',e=>{e.preventDefault();
+$('#bform').addEventListener('submit',async e=>{e.preventDefault();
 const v=id=>$('#b-'+id).value.trim();const miss=[];
 if(!v('name'))miss.push('ad soyad');if(v('tel').replace(/\D/g,'').length<10)miss.push('geçerli telefon');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail')))miss.push('geçerli e-posta');if(!v('type'))miss.push('çekim türü');if(!v('il'))miss.push('il');if(!v('ilce'))miss.push('ilçe');if(!v('date'))miss.push('tarih');else if(v('date')<today()||v('date')>maxDay)miss.push('geçerli bir tarih');if(!picked.size)miss.push('saat aralığı');else if(sel.s==null)miss.push('saat aralığı (arada boş saat olmamalı)');if(!v('place'))miss.push('mekan adı');if(!v('note'))miss.push('notunuz');if(!$('#b-kvkk').checked)miss.push('onay kutusu');
 if(miss.length){$('#b-warn').textContent='Lütfen kontrol edin: '+miss.join(', ')+'.';return}
-const b={code:newCode(),name:v('name'),tel:v('tel'),mail:v('mail'),type:v('type'),il:v('il'),ilce:v('ilce'),date:v('date'),start:sel.s,end:sel.e,slot:`${hh(sel.s)} – ${hh(sel.e)}`,place:v('place'),note:v('note'),status:'Bekliyor',created:new Date().toISOString()};
-bookings.unshift(b);const saved=S.set('ecki.bookings',bookings);
+const b={code:null,name:v('name'),tel:v('tel'),mail:v('mail'),type:v('type'),il:v('il'),ilce:v('ilce'),date:v('date'),start:sel.s,end:sel.e,slot:`${hh(sel.s)} – ${hh(sel.e)}`,place:v('place'),note:v('note'),status:'Bekliyor',created:new Date().toISOString()};
+let saved=true;const sendBtn=$('#bform button[type=submit]');
+if(REMOTE){sendBtn.disabled=true;$('#b-warn').textContent='Talebiniz gönderiliyor...';
+ const {data,error}=await sb.rpc('create_booking',{p:{name:b.name,phone:b.tel,email:b.mail,type:b.type,il:b.il,ilce:b.ilce,day:b.date,start_h:b.start,end_h:b.end,place:b.place,note:b.note}});sendBtn.disabled=false;
+ if(error){const k=errKey(error);if(k==='slot_taken'){await fetchTaken(b.date);resetPick();openSlots()}$('#b-warn').textContent=ERR[k]||'Talep gönderilemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin.';return}
+ b.code=data;takenCache.delete(b.date)}
+else{b.code=newCode();bookings.unshift(b);saved=S.set('ecki.bookings',bookings)}
 const longDate=(()=>{const [y,m,d]=b.date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})})();
 const ok=$('#b-ok');ok.hidden=false;ok.className='ok';ok.innerHTML=GOLDFX+`<div class="ok-h"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M17 24.5l5 5 9-10" stroke-width="2.2"/></svg></span>
 <h3>Talebiniz alındı, ${esc(b.name.split(' ')[0])}!</h3><p>Teşekkür ederiz. En kısa sürede sizi arayıp çekiminizin detaylarını birlikte planlayacağız.</p></div>
@@ -792,16 +854,19 @@ function closeGate(){cg.hidden=true;document.body.style.overflow='';clearInterva
 function showLock(){gview('bad',{icon:'clock',t:'Çok fazla deneme',lock:1});const upd=()=>{const sec=Math.ceil((lockUntil-Date.now())/1000);
  if(sec<=0){clearInterval(lockTimer);tries=0;$('#retry').disabled=false;$('#bM').textContent='Şimdi yeniden deneyebilirsiniz.';$('#retry').focus();return}
  $('#bM').textContent=`Güvenliğiniz için kod girişi kısa bir süre durduruldu. ${sec} saniye sonra yeniden deneyebilirsiniz.`};upd();clearInterval(lockTimer);lockTimer=setInterval(upd,1000)}
-function verify(){const c=boxes.map(x=>x.value).join('');if(c.length<4){shake();(boxes.find(x=>!x.value)||boxes[0]).focus();return}
+async function verify(){const c=boxes.map(x=>x.value).join('');if(c.length<4){shake();(boxes.find(x=>!x.value)||boxes[0]).focus();return}
  const code='ECK-'+c;
- if(code==='ECK-DEMO')return pass({code,type:'dugun',name:'',demo:true});
- if(bookings.some(x=>x.code==='RND-'+c))return gview('bad',{icon:'clock',soft:1,t:'Bu sizin randevu kodunuz',m:'Yorum yazmak için randevu kodu değil, etkinliğinizin ardından size verilen ECK ile başlayan yorum kodu gerekir.'});
- const bk=bookings.find(x=>x.rcode===code);
- if(!bk){tries++;if(tries>=5){lockUntil=Date.now()+60000;return showLock()}
+ if(!REMOTE&&code==='ECK-DEMO')return pass({code,type:'dugun',name:'',demo:true});
+ let res;
+ if(REMOTE){$('#cgGo').disabled=true;const {data,error}=await sb.rpc('check_review_code',{c:code});$('#cgGo').disabled=false;
+  if(error)return gview('bad',{icon:'clock',soft:1,t:'Bağlantı sorunu',m:'Kod şu an kontrol edilemedi. Lütfen biraz sonra yeniden deneyin.'});res=data}
+ else{const b0=bookings.find(x=>x.rcode===code);res=bookings.some(x=>x.code==='RND-'+c)&&!b0?{state:'booking'}:!b0?{state:'notfound'}:b0.status!=='Tamamlandı'?{state:'notyet'}:reviews.some(x=>x.code===code)?{state:'used'}:{state:'ok',type:b0.type,name:b0.name}}
+ if(res.state==='booking')return gview('bad',{icon:'clock',soft:1,t:'Bu sizin randevu kodunuz',m:'Yorum yazmak için randevu kodu değil, etkinliğinizin ardından size verilen ECK ile başlayan yorum kodu gerekir.'});
+ if(res.state==='notfound'){tries++;if(tries>=5){lockUntil=Date.now()+60000;return showLock()}
   return gview('bad',{t:'Kod doğrulanamadı',m:`“${code}” kodu kayıtlarımızda bulunamadı. Etkinliğinizin ardından size iletilen kodu harflerine dikkat ederek yeniden girin.`,showTries:1})}
- if(bk.status!=='Tamamlandı')return gview('bad',{icon:'clock',soft:1,t:'Biraz erken geldiniz',m:'Bu koda ait çekim henüz tamamlanmadı. Etkinliğinizden sonra aynı kodla yorumunuzu paylaşabilirsiniz.'});
- if(reviews.some(x=>x.code===code))return gview('bad',{icon:'ok',soft:1,t:'Yorumunuz bize ulaştı',m:'Bu kodla daha önce yorum yapılmış. Paylaştığınız güzel sözler için teşekkür ederiz.'});
- pass({code,type:bk.type,name:bk.name})}
+ if(res.state==='notyet')return gview('bad',{icon:'clock',soft:1,t:'Biraz erken geldiniz',m:'Bu koda ait çekim henüz tamamlanmadı. Etkinliğinizden sonra aynı kodla yorumunuzu paylaşabilirsiniz.'});
+ if(res.state==='used')return gview('bad',{icon:'ok',soft:1,t:'Yorumunuz bize ulaştı',m:'Bu kodla daha önce yorum yapılmış. Paylaştığınız güzel sözler için teşekkür ederiz.'});
+ pass({code,type:res.type,name:res.name})}
 function pass(r){rv=r;ss(GK,r);tries=0;gview('ok');$('#okM').textContent=`${CATS[r.type]||''} çekiminiz için yorum sayfanız açılıyor.`;
  setTimeout(()=>{closeGate();showForm();document.getElementById('yorumlar').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#r-name').focus({preventScroll:true}),600)},1300)}
 function showForm(){const on=!!rv;$('#rgate').hidden=on;$('#rform').hidden=!on;
@@ -818,11 +883,13 @@ $('#cgX').onclick=closeGate;cg.addEventListener('click',e=>{if(e.target===cg)clo
 $$('.cg-c').forEach(a=>a.addEventListener('click',closeGate));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cg.hidden)closeGate()});
 $('#openGate').onclick=openGate;
-$('#rform').addEventListener('submit',e=>{e.preventDefault();if(!rv)return openGate();
+$('#rform').addEventListener('submit',async e=>{e.preventDefault();if(!rv)return openGate();
  const code=rv.code,name=$('#r-name').value.trim(),text=$('#r-text').value.trim();const m=$('#r-msg');const say=(t,bad)=>{m.className='msg'+(bad?' bad':'');m.textContent=t};
- if(!rv.demo&&reviews.some(x=>x.code===code))return say('Bu kodla zaten yorum yapılmış.',1);
+ if(!REMOTE&&!rv.demo&&reviews.some(x=>x.code===code))return say('Bu kodla zaten yorum yapılmış.',1);
  if(!name||!stars||text.length<10)return say('Lütfen adınızı, puanınızı ve en az 10 karakterlik yorumunuzu yazın.',1);
- reviews.unshift({code,name,stars,text,type:rv.type,date:today(),ok:false});S.set('ecki.reviews',reviews);
+ if(REMOTE){say('Yorumunuz gönderiliyor...');const {error}=await sb.rpc('submit_review',{c:code,n:name,s:stars,body:text});
+  if(error){const k=errKey(error);return say(k==='used'?'Bu kodla zaten yorum yapılmış.':k==='notfound'?'Kod bulunamadı.':'Yorum gönderilemedi, lütfen tekrar deneyin.',1)}}
+ else{reviews.unshift({code,name,stars,text,type:rv.type,date:today(),ok:false});S.set('ecki.reviews',reviews)}
  $('#r-name').value='';$('#r-text').value='';stars=0;lightStars(0);say('Teşekkürler! Yorumunuz onaylandıktan sonra yayınlanacak.');refreshPanel();
  if(!rv.demo){rv=null;ss(GK,null);setTimeout(showForm,3500)}});
 showForm();
@@ -830,9 +897,15 @@ showForm();
 /* admin panel */
 let unlocked=false,tab='b';
 const panel=$('#panel');
-function route(){const on=location.hash==='#panel';panel.classList.toggle('open',on);document.body.style.overflow=on?'hidden':'';if(on){$('#gate').hidden=unlocked;$('#pbody').hidden=!unlocked;if(unlocked)refreshPanel();else $('#pin').focus()}}
+function route(){const on=location.hash==='#panel';if(on&&REMOTE&&isAdmin){unlocked=true;loadAdmin().catch(()=>panelMsg('Veriler yüklenemedi.'))}panel.classList.toggle('open',on);document.body.style.overflow=on?'hidden':'';if(on){$('#gate').hidden=unlocked;$('#pbody').hidden=!unlocked;if(unlocked)refreshPanel();else $('#pin').focus()}}
 addEventListener('hashchange',route);
-$('#gate').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value==='1234'){unlocked=true;$('#pin').value='';$('#pinmsg').textContent='';route()}else $('#pinmsg').textContent='Şifre hatalı.'});
+$('#gate').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pinmsg');
+ if(!REMOTE){if($('#pin').value==='1234'){unlocked=true;$('#pin').value='';m.textContent='';route()}else m.textContent='Şifre hatalı.';return}
+ if(!sb){m.textContent='Sunucuya bağlanılıyor, lütfen birkaç saniye sonra tekrar deneyin.';return}
+ m.textContent='Giriş yapılıyor...';const {error}=await sb.auth.signInWithPassword({email:$('#aMail').value.trim(),password:$('#aPass').value});
+ if(error){m.textContent=authErr(error);return}
+ const {data:adm}=await sb.rpc('is_admin');if(!adm){m.textContent='Bu hesap yönetici değil.';return}
+ isAdmin=true;unlocked=true;m.textContent='';$('#aPass').value='';route()});
 function refreshPanel(){if(!unlocked)return;
 const c=s=>bookings.filter(b=>b.status===s).length;
 $('#stats').innerHTML=[[c('Bekliyor'),'Bekleyen randevu'],[c('Onaylandı'),'Onaylı randevu'],[c('Tamamlandı'),'Tamamlanan çekim'],[reviews.filter(r=>!r.ok).length,'Onay bekleyen yorum']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
@@ -843,8 +916,16 @@ else if(tab==='r'){v.innerHTML=reviews.length?`<div class="list">${reviews.map((
 else{v.innerHTML=`<form class="up" id="upf"><label>Fotoğraflar<input type="file" id="upfile" accept="image/jpeg,image/png,image/webp" multiple></label><label>Kategori<select id="upcat">${Object.entries(CATS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><label>Başlık<input id="uptitle" placeholder="Örn. Kır düğünü, Urla"></label><button class="btn" type="submit">Arşive ekle</button><p class="warn" id="upmsg" style="grid-column:1/-1;margin:0"></p></form>${photos.length?`<div class="thumbs">${photos.map((p,i)=>`<figure><img src="${esc(p.src)}" alt="${esc(p.title)}"><button class="mini" data-pdel="${i}">Sil</button><figcaption>${esc(CATS[p.cat])} · ${esc(p.title)}</figcaption></figure>`).join('')}</div>`:'<div class="empty">Henüz yüklenmiş fotoğraf yok. Yüklediğiniz fotoğraflar arşivde örnek çizimlerin önünde görünür.</div>'}`}}
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tab=b.dataset.t;refreshPanel()});
 const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',.78))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
-$('#pview').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s)return;const bk=bookings[+s.dataset.i];bk.status=s.value;if(s.value==='Tamamlandı'&&!bk.rcode)bk.rcode=newReviewCode();S.set('ecki.bookings',bookings);refreshPanel()});
-$('#pview').addEventListener('click',e=>{const t=e.target,d=t.dataset;
+$('#pview').addEventListener('change',async e=>{const s=e.target.closest('select[data-i]');if(!s)return;const bk=bookings[+s.dataset.i];
+if(REMOTE){s.disabled=true;const {error}=await sb.from('bookings').update({status:s.value}).eq('id',bk.id);if(error)panelMsg('Durum kaydedilemedi.');await loadAdmin().catch(()=>panelMsg('Veriler yüklenemedi.'));return}bk.status=s.value;if(s.value==='Tamamlandı'&&!bk.rcode)bk.rcode=newReviewCode();S.set('ecki.bookings',bookings);refreshPanel()});
+$('#pview').addEventListener('click',async e=>{const t=e.target,d=t.dataset;
+if(REMOTE){let q=null;
+ if(d.del!==undefined)q=sb.from('bookings').delete().eq('id',bookings[+d.del].id);
+ else if(d.ok!==undefined)q=sb.from('reviews').update({approved:true}).eq('id',reviews[+d.ok].id);
+ else if(d.hide!==undefined)q=sb.from('reviews').update({approved:false}).eq('id',reviews[+d.hide].id);
+ else if(d.rdel!==undefined)q=sb.from('reviews').delete().eq('id',reviews[+d.rdel].id);
+ else if(d.pdel!==undefined){const ph=photos[+d.pdel];await sb.storage.from('arsiv').remove([ph.path]);q=sb.from('photos').delete().eq('id',ph.id)}
+ else return;t.disabled=true;const {error}=await q;if(error)panelMsg('İşlem kaydedilemedi.');await loadAdmin().catch(()=>panelMsg('Veriler yüklenemedi.'));await loadPublic();return}
 if(d.del!==undefined){bookings.splice(+d.del,1);S.set('ecki.bookings',bookings)}
 else if(d.ok!==undefined){reviews[+d.ok].ok=true;S.set('ecki.reviews',reviews)}
 else if(d.hide!==undefined){reviews[+d.hide].ok=false;S.set('ecki.reviews',reviews)}
@@ -853,6 +934,10 @@ else if(d.pdel!==undefined){photos.splice(+d.pdel,1);S.set('ecki.photos',photos)
 else return;refreshPanel();renderReviews()});
 $('#pview').addEventListener('submit',async e=>{e.preventDefault();const files=[...$('#upfile').files],msg=$('#upmsg');if(!files.length){msg.textContent='Önce fotoğraf seçin.';return}
 msg.textContent='Fotoğraflar hazırlanıyor...';const cat=$('#upcat').value,title=$('#uptitle').value.trim()||CATS[cat]+' çekimi';let n=0;
+if(REMOTE){for(const f of files){try{const blob=await (await fetch(await shrink(f))).blob();const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const up=await sb.storage.from('arsiv').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const url=sb.storage.from('arsiv').getPublicUrl(path).data.publicUrl;const ins=await sb.from('photos').insert({cat,title,url,path});if(ins.error)throw ins.error;n++}catch(err){msg.textContent='Bazı fotoğraflar yüklenemedi.'}}
+ await loadAdmin().catch(()=>{});if(n)$('#upmsg').textContent=`${n} fotoğraf arşive eklendi.`;return}
 for(const f of files){try{const src=await shrink(f);photos.unshift({cat,title,src});if(!S.set('ecki.photos',photos)){photos.shift();msg.textContent='Tarayıcı depolama alanı doldu. Taslakta az sayıda fotoğraf saklanabilir.';break}n++}catch(err){}}
 renderGrid();refreshPanel();if(n)$('#upmsg').textContent=`${n} fotoğraf arşive eklendi.`});
 
@@ -906,6 +991,60 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.conta
 const links=$$('.nav>a');
 const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['anasayfa','arsiv','yorumlar','iletisim'].forEach(id=>navObs.observe(document.getElementById(id)));
+
+/* ---------- backend (Supabase) and membership ---------- */
+const toB=r=>({id:r.id,code:r.code,rcode:r.review_code,name:r.name,tel:r.phone,mail:r.email,type:r.type,il:r.il,ilce:r.ilce,date:r.day,start:r.start_h,end:r.end_h,slot:`${hh(r.start_h)} – ${hh(r.end_h)}`,place:r.place,note:r.note,status:r.status});
+const toR=r=>({id:r.id,name:r.name,stars:r.stars,text:r.body,type:r.type,date:(r.created_at||'').slice(0,10),ok:r.approved,code:(r.bookings&&r.bookings.review_code)||''});
+const toP=r=>({id:r.id,cat:r.cat,title:r.title,src:r.url,path:r.path});
+const ERR={slot_taken:'Seçtiğiniz saatlerden biri az önce doldu. Lütfen saatleri yeniden seçin.',bad_date:'Bu tarih için randevu alınamıyor.',bad_hours:'Saat aralığı geçersiz.',missing_fields:'Lütfen tüm alanları doldurun.',used:'Bu kodla zaten yorum yapılmış.',notfound:'Kod bulunamadı.'};
+const errKey=e=>{const m=String((e&&(e.message||e.details))||'');return Object.keys(ERR).find(k=>m.includes(k))};
+const authErr=e=>{const m=String((e&&e.message)||'');return /Invalid login/i.test(m)?'E-posta veya şifre hatalı.':/not confirmed/i.test(m)?'E-postanızı doğrulamanız gerekiyor; gelen kutunuzdaki bağlantıya tıklayın.':/already registered/i.test(m)?'Bu e-posta ile zaten üye olunmuş; giriş yapın.':/rate limit/i.test(m)?'Çok fazla deneme yapıldı; lütfen biraz sonra tekrar deneyin.':'İşlem tamamlanamadı: '+m};
+function panelMsg(t){const x=$('#pmsg');if(x)x.textContent=t}
+async function fetchTaken(d){if(!sb)return;const {data,error}=await sb.rpc('taken_hours',{d});if(error)return;const t=new Set();(data||[]).forEach(x=>{for(let h=x.start_h;h<x.end_h;h++)t.add(h)});takenCache.set(d,t)}
+async function loadPublic(){const [r,ph]=await Promise.all([sb.from('reviews').select('id,name,stars,body,type,created_at,approved').eq('approved',true).order('created_at',{ascending:false}),sb.from('photos').select('*').order('created_at',{ascending:false})]);
+ if(!isAdmin&&!r.error)reviews=(r.data||[]).map(toR);if(!ph.error)photos=(ph.data||[]).map(toP);renderReviews();renderGrid()}
+async function loadAdmin(){const [b,r,ph]=await Promise.all([sb.from('bookings').select('*').order('created_at',{ascending:false}),sb.from('reviews').select('*,bookings(review_code)').order('created_at',{ascending:false}),sb.from('photos').select('*').order('created_at',{ascending:false})]);
+ const err=b.error||r.error||ph.error;if(err)throw err;bookings=b.data.map(toB);reviews=r.data.map(toR);photos=ph.data.map(toP);panelMsg('');refreshPanel();renderGrid();renderReviews()}
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+
+/* membership window */
+const acct=$('#acct');
+const AC_T={off:'Üyelik',login:'Giriş Yap',signup:'Üye Ol',me:'Hesabım'};
+function acShow(v,msg,bad){$$('.ac-view').forEach(x=>x.hidden=x.dataset.v!==v);$('#acT').textContent=AC_T[v];const m=$('#acMsg');m.textContent=msg||'';m.classList.toggle('bad',!!bad);
+ setTimeout(()=>{const f=acct.querySelector('.ac-view:not([hidden]) input');f&&f.focus()},60)}
+function openAcct(){acct.hidden=false;document.body.style.overflow='hidden';if(!REMOTE)acShow('off');else if(!sb)acShow('login','Sunucuya bağlanılıyor...');else if(me){acShow('me');renderMe()}else acShow('login')}
+function closeAcct(){acct.hidden=true;document.body.style.overflow=''}
+$('#acCard').insertAdjacentHTML('afterbegin',GOFX);
+$('#navAcct').addEventListener('click',e=>{e.preventDefault();$('#top').classList.remove('open');openAcct()});
+$('#acX').onclick=closeAcct;acct.addEventListener('click',e=>{if(e.target===acct)return closeAcct();const g=e.target.closest('[data-go]');if(g){e.preventDefault();acShow(g.dataset.go)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!acct.hidden)closeAcct()});
+$('#meNew').addEventListener('click',()=>closeAcct());
+const ST_COL={'Bekliyor':'#f3cd5c','Onaylandı':'#7fc8a9','Tamamlandı':'#9db8ff','İptal':'#f08a9e'};
+async function renderMe(){const md=(me&&me.user_metadata)||{};$('#meHi').textContent=`Merhaba ${md.full_name||me.email}! Randevularınız aşağıda.`;$('#meList').innerHTML='<div class="me-empty">Yükleniyor...</div>';
+ const {data,error}=await sb.from('bookings').select('*').eq('user_id',me.id).order('day',{ascending:false});
+ if(error){$('#meList').innerHTML='<div class="me-empty">Randevular yüklenemedi.</div>';return}
+ $('#meList').innerHTML=data.length?data.map(toB).map(b=>`<div class="me-item"><header><b>${esc(b.code)}</b><span class="badge" style="color:${ST_COL[b.status]||'#ccc'}">${esc(b.status)}</span></header><span>${esc((SVC.find(x=>x[0]===b.type)||[])[1]||'')} · ${esc(trDate(b.date))} · ${esc(b.slot)}</span><span style="color:#cfc6b2">${esc(b.place)}, ${esc(b.ilce)} / ${esc(b.il)}</span>${b.rcode?`<span class="rc">Yorum kodunuz: <b>${esc(b.rcode)}</b></span>`:''}</div>`).join(''):'<div class="me-empty">Henüz randevunuz yok. Giriş yapmışken aldığınız randevular burada görünür.</div>'}
+function updateNavAcct(){$('#navAcct').textContent=me?'Hesabım':'Giriş Yap / Üye Ol'}
+function prefillBooking(){if(!me)return;const md=me.user_metadata||{};[['name',md.full_name],['tel',md.phone],['mail',me.email]].forEach(([k,v])=>{const el=$('#b-'+k);if(el&&!el.value&&v)el.value=v})}
+$$('.ac-form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();if(!sb)return acShow(f.dataset.v,'Sunucuya bağlanılıyor, lütfen tekrar deneyin.',1);
+ const btn=f.querySelector('button[type=submit]');
+ if(f.dataset.v==='login'){const email=$('#lMail').value.trim(),password=$('#lPass').value;if(!email||!password)return acShow('login','E-posta ve şifrenizi yazın.',1);
+  btn.disabled=true;const {error}=await sb.auth.signInWithPassword({email,password});btn.disabled=false;if(error)return acShow('login',authErr(error),1);$('#lPass').value='';acShow('me');renderMe();return}
+ const full_name=$('#sName').value.trim(),phone=$('#sTel').value.trim(),email=$('#sMail').value.trim(),password=$('#sPass').value;
+ const miss=[];if(!full_name)miss.push('ad soyad');if(phone.replace(/\D/g,'').length<10)miss.push('geçerli telefon');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))miss.push('geçerli e-posta');if(password.length<6)miss.push('en az 6 karakterlik şifre');
+ if(miss.length)return acShow('signup','Lütfen kontrol edin: '+miss.join(', ')+'.',1);
+ btn.disabled=true;const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name,phone},emailRedirectTo:location.origin+location.pathname}});btn.disabled=false;
+ if(error)return acShow('signup',authErr(error),1);$('#sPass').value='';
+ if(data.session){acShow('me','Hoş geldiniz! Üyeliğiniz oluşturuldu.');renderMe()}else acShow('login','Üyeliğiniz oluşturuldu. E-postanıza gelen doğrulama bağlantısına tıkladıktan sonra giriş yapabilirsiniz.')}));
+$('#meOut').addEventListener('click',async()=>{await sb.auth.signOut();acShow('login','Çıkış yaptınız.')});
+
+async function initRemote(){sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+ sb.auth.onAuthStateChange((_ev,session)=>{me=session?session.user:null;updateNavAcct();if(me)prefillBooking();else if(isAdmin){isAdmin=false;unlocked=false;route()}});
+ const {data}=await sb.auth.getSession();me=data.session?data.session.user:null;updateNavAcct();
+ if(me){prefillBooking();const {data:adm}=await sb.rpc('is_admin');isAdmin=!!adm}
+ await loadPublic();route()}
+if(REMOTE){$('#gateLocal').hidden=true;$('#gateRemote').hidden=false;$('#demoNote').hidden=true;$('#pnote').textContent='Veriler Supabase veritabanında saklanıyor.';
+ loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js').then(initRemote).catch(err=>{console.warn('Supabase bağlantısı kurulamadı',err)})}
 
 renderChips();renderGrid();renderReviews();route();
 }
