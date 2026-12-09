@@ -227,7 +227,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .slots-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
 .slots-h b{font:italic 700 19px "Playfair Display",Georgia,serif;color:#dba631}
 .slots-h span{font:400 15px Calibri,Carlito,sans-serif;color:#cfc6b2}
-.slots-h span.bad{color:#f0a0b4}
+.slots-h span.bad{display:block;width:100%;margin-top:6px;padding:8px 12px;color:#f8d0da;background:rgba(224,96,126,.14);border:1px solid #d0507a}
+.sl.gap{border:1.5px dashed #e0607e;color:#f3b0c0;background:rgba(224,96,126,.08)}
+.slots.shake{animation:cgShake .45s cubic-bezier(.36,.07,.19,.97)}
+.tpick.bad{border-color:#d0507a;color:#f3b0c0}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .sl{min-height:44px;padding:6px 4px;background:#151410;border:1px solid #3a3322;color:var(--ink);font:600 15.5px Calibri,Carlito,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .sl:hover:not(:disabled){border-color:#c8961e}
@@ -472,7 +475,7 @@ html{scroll-padding-top:80px}
       <label>Tarih<input id="b-date" type="date" required></label>
       <div class="tfield"><span id="b-slot-l">Saat aralığı</span><button type="button" class="tpick" id="b-slot" aria-expanded="false" aria-controls="slots" aria-labelledby="b-slot-l b-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="b-slot-t">Önce tarih seçin</span></button></div>
       <div class="slots full" id="slots" hidden>
-        <div class="slots-h"><b id="slotDay">Saat aralığı seçin</b><span id="slotHint">Başlangıç saatine, ardından bitiş saatine dokunun.</span></div>
+        <div class="slots-h"><b id="slotDay">Saat aralığı seçin</b><span id="slotHint">Çekim yapılacak her saate dokunun. Seçtiğiniz bir saate tekrar dokunursanız iptal olur.</span></div>
         <div class="sgrid" id="sgrid" role="group" aria-label="Saatlik dilimler"></div>
         <div class="slots-f"><button type="button" class="mini" id="allDay">Tüm gün (08:00 – 24:00)</button><button type="button" class="mini" id="slotClear">Temizle</button><button type="button" class="btn lux" id="slotOk">Tamam</button></div>
       </div>
@@ -677,19 +680,23 @@ ilSel.addEventListener('change',()=>{const r=ILLER.find(([n])=>n===ilSel.value);
 /* date: never before today; picking a date opens the hourly time slots */
 const bd=$('#b-date');bd.min=today();
 const H0=8,H1=24,hh=h=>String(h).padStart(2,'0')+':00';
-let sel={s:null,e:null},picking=false;
+let sel={s:null, e:null},picking=false;const picked=new Set();
+function resetPick(){picked.clear();sel={s:null, e:null};picking=false}
+const sortedPick=()=>[...picked].sort((x,y)=>x-y);
+function gapHours(){const a=sortedPick();if(a.length<2)return [];const g=[];for(let h=a[0];h<a[a.length-1];h++)if(!picked.has(h))g.push(h);return g}
+function syncSel(){const a=sortedPick();sel=a.length&&!gapHours().length?{s:a[0],e:a[a.length-1]+1}:{s:null, e:null}}
 const slotBtn=$('#b-slot'),slotsBox=$('#slots');
 const takenHours=d=>{const t=new Set();bookings.forEach(b=>{if(b.date===d&&b.status!=='İptal'&&b.start!=null)for(let h=b.start;h<b.end;h++)t.add(h)});return t};
 const pastHours=d=>{const t=new Set();if(d===today()){const n=new Date().getHours();for(let h=H0;h<=n;h++)t.add(h)}return t};
 function blocked(d){const t=takenHours(d);pastHours(d).forEach(h=>t.add(h));return t}
 function slotLabel(){return sel.s==null?'':`${hh(sel.s)} – ${hh(sel.e)} · ${sel.e-sel.s} saat`}
-function paintSlots(){const bl=blocked(bd.value);$('#sgrid').innerHTML=Array.from({length:H1-H0},(_,i)=>{const h=H0+i;const inR=sel.s!=null&&h>=sel.s&&h<sel.e;const edge=inR&&(h===sel.s||h===sel.e-1);
- return `<button type="button" class="sl${inR?' pick':''}${edge?' edge':''}" data-h="${h}"${bl.has(h)?' disabled title="Dolu"':''} aria-pressed="${inR}">${hh(h)} – ${hh(h+1)}</button>`}).join('');
- const t=$('#b-slot-t');t.textContent=sel.s==null?(bd.value?'Saat aralığı seçin':'Önce tarih seçin'):slotLabel();slotBtn.classList.toggle('empty',sel.s==null)}
+function paintSlots(){const bl=blocked(bd.value),gp=new Set(gapHours());$('#sgrid').innerHTML=Array.from({length:H1-H0},(_,i)=>{const h=H0+i;const on=picked.has(h);const edge=on&&sel.s!=null&&(h===sel.s||h===sel.e-1);
+ return `<button type="button" class="sl${on?' pick':''}${edge?' edge':''}${gp.has(h)?' gap':''}" data-h="${h}"${bl.has(h)?' disabled title="Dolu"':''} aria-pressed="${on}">${hh(h)} – ${hh(h+1)}</button>`}).join('');
+ const t=$('#b-slot-t');t.textContent=!picked.size?(bd.value?'Saat aralığı seçin':'Önce tarih seçin'):sel.s==null?'Arada boş saat var':slotLabel();slotBtn.classList.toggle('empty',sel.s==null);slotBtn.classList.toggle('bad',picked.size>0&&sel.s==null)}
 function hint(t,bad){const x=$('#slotHint');x.textContent=t;x.classList.toggle('bad',!!bad)}
 function openSlots(focusChip){if(!bd.value){bd.focus();return}slotsBox.hidden=false;slotBtn.setAttribute('aria-expanded','true');
  const [y,m,d]=bd.value.split('-');$('#slotDay').textContent=`${d}.${m}.${y} için saat aralığı`;paintSlots();
- hint(picking?'Şimdi bitiş saatine dokunun.':'Başlangıç saatine, ardından bitiş saatine dokunun.');
+ explain();
  slotsBox.scrollIntoView({block:'nearest',behavior:'smooth'});if(focusChip)setTimeout(()=>{const f=slotsBox.querySelector('.sl:not(:disabled)');f&&f.focus({preventScroll:true})},250)}
 function closeSlots(){slotsBox.hidden=true;slotBtn.setAttribute('aria-expanded','false')}
 const maxDay=(()=>{const d=new Date();d.setFullYear(d.getFullYear()+2);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
@@ -697,7 +704,7 @@ bd.max=maxDay;
 const nt=$('#nt');$('#ntCard').insertAdjacentHTML('afterbegin',GOFX);
 function dateNotice(t,m){$('#ntT').textContent=t;$('#ntM').textContent=m;nt.hidden=false;document.body.style.overflow='hidden';
  const c=$('#ntCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');setTimeout(()=>$('#ntOk').focus(),60)}
-function closeNotice(){nt.hidden=true;document.body.style.overflow='';bd.value='';sel={s:null,e:null};picking=false;paintSlots();closeSlots();
+function closeNotice(){nt.hidden=true;document.body.style.overflow='';bd.value='';resetPick();paintSlots();closeSlots();
  bd.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>bd.focus({preventScroll:true}),350)}
 $('#ntOk').onclick=closeNotice;$('#ntX').onclick=closeNotice;nt.addEventListener('click',e=>{if(e.target===nt)closeNotice()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nt.hidden)closeNotice()});
@@ -707,31 +714,35 @@ function checkDate(){const v=bd.value;if(!v||v===lastChecked)return;
  lastChecked=v;$('#b-warn').textContent='';
  if(v<today()){lastChecked='';return dateNotice('Geçmiş bir tarih seçilemez','Randevu yalnızca bugün ve sonrası için alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
  if(v>maxDay){lastChecked='';const [y,m,d]=maxDay.split('-');return dateNotice('Bu tarih çok ileride','Randevular en fazla 2 yıl sonrası için, yani en geç '+d+'.'+m+'.'+y+' tarihine kadar alınabilir. Lütfen tarihi yeniden seçin; girdiğiniz diğer bilgiler korunuyor.')}
- sel={s:null,e:null};picking=false;openSlots()}
+ resetPick();openSlots()}
 let dateT=0;bd.addEventListener('change',()=>{clearTimeout(dateT);dateT=setTimeout(checkDate,800)});bd.addEventListener('blur',()=>{clearTimeout(dateT);checkDate()});
-bd.addEventListener('input',()=>{if(!bd.value){lastChecked='';sel={s:null,e:null};paintSlots();closeSlots()}});
+bd.addEventListener('input',()=>{if(!bd.value){lastChecked='';resetPick();paintSlots();closeSlots()}});
 slotBtn.addEventListener('click',()=>slotsBox.hidden?openSlots(true):closeSlots());
+const shakeSlots=()=>{slotsBox.classList.remove('shake');void slotsBox.offsetWidth;slotsBox.classList.add('shake')};
+function explain(warn){const g=gapHours();
+ if(g.length){const bl=blocked(bd.value),full=g.filter(h=>bl.has(h));
+  hint(full.length?`${full.map(h=>hh(h)+' – '+hh(h+1)).join(', ')} dolu olduğu için bu saatler arasında kesintisiz çekim yapılamıyor. Lütfen dolu saatin bir tarafındaki saatleri seçin.`
+   :`Arada 1 saat bile boşluk bırakılamaz: ${g.map(h=>hh(h)+' – '+hh(h+1)).join(', ')} seçilmedi. Lütfen aradaki saati de seçin ya da fazlasını iptal edin.`,1);if(warn)shakeSlots();return}
+ if(picked.size)hint(`Seçiminiz: ${slotLabel()}. Bir saati iptal etmek için ona tekrar dokunun.`);else hint('Çekim yapılacak her saate dokunun. Seçtiğiniz bir saate tekrar dokunursanız iptal olur.')}
 $('#sgrid').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b||b.disabled)return;const h=+b.dataset.h;
- if(!picking){sel={s:h,e:h+1};picking=true;paintSlots();hint(`Başlangıç ${hh(h)}. Şimdi bitiş saatine dokunun (tek saat için Tamam).`);return}
- let a=Math.min(sel.s,h),z=Math.max(sel.s,h)+1;const bl=blocked(bd.value);
- for(let k=a;k<z;k++)if(bl.has(k)){hint(`${hh(k)} – ${hh(k+1)} dolu. Lütfen dolu saatleri içermeyen bir aralık seçin.`,1);return}
- sel={s:a,e:z};picking=false;paintSlots();hint(`Seçiminiz: ${slotLabel()}. Değiştirmek için yeni bir başlangıç saatine dokunun.`)});
-$('#allDay').onclick=()=>{const bl=blocked(bd.value);if([...bl].some(h=>h>=H0&&h<H1)){hint('Bu tarihte dolu ya da geçmiş saatler var; tüm gün seçilemiyor.',1);return}sel={s:H0,e:H1};picking=false;paintSlots();hint(`Seçiminiz: ${slotLabel()}.`)};
-$('#slotClear').onclick=()=>{sel={s:null,e:null};picking=false;paintSlots();hint('Başlangıç saatine, ardından bitiş saatine dokunun.')};
-$('#slotOk').onclick=()=>{if(sel.s==null){hint('Lütfen en az bir saat dilimi seçin.',1);return}picking=false;closeSlots();slotBtn.focus()};
+ picked.has(h)?picked.delete(h):picked.add(h);syncSel();paintSlots();explain(true);
+ const nb=$('#sgrid').querySelector(`[data-h="${h}"]`);nb&&nb.focus({preventScroll:true})});
+$('#allDay').onclick=()=>{const bl=blocked(bd.value);if([...bl].some(h=>h>=H0&&h<H1)){hint('Bu tarihte dolu ya da geçmiş saatler var; tüm gün seçilemiyor.',1);return}picked.clear();for(let h=H0;h<H1;h++)picked.add(h);syncSel();paintSlots();explain()};
+$('#slotClear').onclick=()=>{resetPick();paintSlots();explain()};
+$('#slotOk').onclick=()=>{if(!picked.size){hint('Lütfen en az bir saat dilimi seçin.',1);shakeSlots();return}if(gapHours().length){explain(true);return}closeSlots();slotBtn.focus()};
 paintSlots();
 const CA='ABCDEFGHJKLMNPRSTUVYZ23456789',rand4=()=>Array.from({length:4},()=>CA[Math.floor(Math.random()*CA.length)]).join('');
 const newCode=()=>{let c;do{c='RND-'+rand4()}while(bookings.some(b=>b.code===c));return c};
 const newReviewCode=()=>{let c;do{c='ECK-'+rand4()}while(c==='ECK-DEMO'||bookings.some(b=>b.rcode===c||b.code===c));return c};
 $('#bform').addEventListener('submit',e=>{e.preventDefault();
 const v=id=>$('#b-'+id).value.trim();const miss=[];
-if(!v('name'))miss.push('ad soyad');if(v('tel').replace(/\D/g,'').length<10)miss.push('geçerli telefon');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail')))miss.push('geçerli e-posta');if(!v('type'))miss.push('çekim türü');if(!v('il'))miss.push('il');if(!v('ilce'))miss.push('ilçe');if(!v('date'))miss.push('tarih');else if(v('date')<today()||v('date')>maxDay)miss.push('geçerli bir tarih');if(sel.s==null)miss.push('saat aralığı');if(!v('place'))miss.push('mekan adı');if(!v('note'))miss.push('notunuz');if(!$('#b-kvkk').checked)miss.push('onay kutusu');
+if(!v('name'))miss.push('ad soyad');if(v('tel').replace(/\D/g,'').length<10)miss.push('geçerli telefon');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail')))miss.push('geçerli e-posta');if(!v('type'))miss.push('çekim türü');if(!v('il'))miss.push('il');if(!v('ilce'))miss.push('ilçe');if(!v('date'))miss.push('tarih');else if(v('date')<today()||v('date')>maxDay)miss.push('geçerli bir tarih');if(!picked.size)miss.push('saat aralığı');else if(sel.s==null)miss.push('saat aralığı (arada boş saat olmamalı)');if(!v('place'))miss.push('mekan adı');if(!v('note'))miss.push('notunuz');if(!$('#b-kvkk').checked)miss.push('onay kutusu');
 if(miss.length){$('#b-warn').textContent='Lütfen kontrol edin: '+miss.join(', ')+'.';return}
 const b={code:newCode(),name:v('name'),tel:v('tel'),mail:v('mail'),type:v('type'),il:v('il'),ilce:v('ilce'),date:v('date'),start:sel.s,end:sel.e,slot:`${hh(sel.s)} – ${hh(sel.e)}`,place:v('place'),note:v('note'),status:'Bekliyor',created:new Date().toISOString()};
 bookings.unshift(b);const saved=S.set('ecki.bookings',bookings);
 const ok=$('#b-ok');ok.hidden=false;ok.className='ok';ok.innerHTML=`<b>Talebiniz alındı, ${esc(b.name.split(' ')[0])}.</b><span>${esc(trDate(b.date))} tarihinde ${esc(b.slot)} saatleri arasındaki ${esc(CATS[b.type])} çekimi (${esc(b.place)}, ${esc(b.ilce)}/${esc(b.il)}) için size dönüş yapacağız. Randevu kodunuz:</span><div class="row"><span class="code">${esc(b.code)}</span><button type="button" class="mini" id="cp">Kodu kopyala</button></div><span class="note" style="margin:0">Bu kod randevunuzu takip etmek içindir. Etkinliğinizden sonra yorum yazabilmeniz için size ayrıca ECK ile başlayan özel bir yorum kodu verilecek.${saved?'':' (Tarayıcı depolaması kapalı olduğu için talep bu cihazda saklanamadı.)'}</span>`;
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(b.code);$('#cp').textContent='Kopyalandı'}catch(err){$('#cp').textContent='Kopyalanamadı'}};
-['name','tel','mail','place','note','date'].forEach(id=>$('#b-'+id).value='');lastChecked='';$('#b-type').value='';ilSel.value='';ilSel.dispatchEvent(new Event('change'));sel={s:null,e:null};picking=false;paintSlots();closeSlots();$('#b-kvkk').checked=false;$('#b-warn').textContent='';
+['name','tel','mail','place','note','date'].forEach(id=>$('#b-'+id).value='');lastChecked='';$('#b-type').value='';ilSel.value='';ilSel.dispatchEvent(new Event('change'));resetPick();paintSlots();closeSlots();$('#b-kvkk').checked=false;$('#b-warn').textContent='';
 ok.scrollIntoView({block:'nearest'});refreshPanel()});
 
 /* reviews */
